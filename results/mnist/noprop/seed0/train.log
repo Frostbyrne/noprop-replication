@@ -175,3 +175,69 @@ RESUMED epoch=4 phase=7 batch=262
   epoch 7 phase 10/10 batch 144/469 11.59 batch/s elapsed 1222s
   epoch 7 phase 10/10 batch 344/469 11.58 batch/s elapsed 1240s
 CHECKPOINTED at epoch=6 phase=10 batch=0
+RESUMED epoch=6 phase=10 batch=0
+{"epoch": 7, "train_secs": 404.9, "steps_per_sec": 11.578, "train_loss": 0.0416, "train_ce": 0.0, "train_kl": 0.0, "embed_norm": 3.1623, "test_acc": 98.95, "test_acc_per_class": "99.8 99.6 98.9 98.8 99.1 98.8 98.0 98.8 98.8 98.7", "eval_secs": 34.2}
+  epoch 8 phase 1/10 batch 200/469 10.54 batch/s elapsed 55s
+  epoch 8 phase 1/10 batch 400/469 10.50 batch/s elapsed 74s
+  epoch 8 phase 2/10 batch 131/469 10.52 batch/s elapsed 93s
+  epoch 8 phase 2/10 batch 331/469 10.51 batch/s elapsed 112s
+  epoch 8 phase 3/10 batch 62/469 10.51 batch/s elapsed 132s
+  epoch 8 phase 3/10 batch 262/469 10.52 batch/s elapsed 150s
+  epoch 8 phase 3/10 batch 462/469 10.52 batch/s elapsed 169s
+  epoch 8 phase 4/10 batch 193/469 10.54 batch/s elapsed 188s
+  epoch 8 phase 4/10 batch 393/469 10.56 batch/s elapsed 207s
+  epoch 8 phase 5/10 batch 124/469 10.58 batch/s elapsed 225s
+  epoch 8 phase 5/10 batch 324/469 10.58 batch/s elapsed 244s
+  epoch 8 phase 6/10 batch 55/469 10.59 batch/s elapsed 263s
+  epoch 8 phase 6/10 batch 255/469 10.61 batch/s elapsed 281s
+  epoch 8 phase 6/10 batch 455/469 10.62 batch/s elapsed 300s
+  epoch 8 phase 7/10 batch 186/469 10.64 batch/s elapsed 318s
+  epoch 8 phase 7/10 batch 386/469 10.65 batch/s elapsed 337s
+  epoch 8 phase 8/10 batch 117/469 10.67 batch/s elapsed 355s
+  epoch 8 phase 8/10 batch 317/469 10.67 batch/s elapsed 374s
+  epoch 8 phase 9/10 batch 48/469 10.68 batch/s elapsed 392s
+  epoch 8 phase 9/10 batch 248/469 10.69 batch/s elapsed 411s
+  epoch 8 phase 9/10 batch 448/469 10.69 batch/s elapsed 429s
+  epoch 8 phase 10/10 batch 179/469 10.70 batch/s elapsed 448s
+  epoch 8 phase 10/10 batch 379/469 10.70 batch/s elapsed 466s
+{"epoch": 8, "train_secs": 438.4, "steps_per_sec": 10.693, "train_loss": 0.0338, "train_ce": 0.0, "train_kl": 0.0, "embed_norm": 3.1623, "test_acc": 98.99, "test_acc_per_class": "99.8 99.7 98.9 99.2 99.8 98.7 97.9 98.7 99.0 98.0", "eval_secs": 34.4}
+  epoch 9 phase 1/10 batch 110/469 10.70 batch/s elapsed 519s
+  epoch 9 phase 1/10 batch 310/469 10.70 batch/s elapsed 538s
+  epoch 9 phase 2/10 batch 41/469 10.70 batch/s elapsed 557s
+  epoch 9 phase 2/10 batch 241/469 10.70 batch/s elapsed 575s
+  epoch 9 phase 2/10 batch 441/469 10.70 batch/s elapsed 594s
+  epoch 9 phase 3/10 batch 172/469 10.70 batch/s elapsed 613s
+  epoch 9 phase 3/10 batch 372/469 10.69 batch/s elapsed 632s
+  epoch 9 phase 4/10 batch 103/469 10.69 batch/s elapsed 651s
+  epoch 9 phase 4/10 batch 303/469 10.69 batch/s elapsed 670s
+  epoch 9 phase 5/10 batch 34/469 10.69 batch/s elapsed 688s
+  epoch 9 phase 5/10 batch 234/469 10.69 batch/s elapsed 707s
+  epoch 9 phase 5/10 batch 434/469 10.68 batch/s elapsed 726s
+  epoch 9 phase 6/10 batch 165/469 10.68 batch/s elapsed 745s
+  epoch 9 phase 6/10 batch 365/469 10.68 batch/s elapsed 764s
+  epoch 9 phase 7/10 batch 96/469 10.68 batch/s elapsed 783s
+  epoch 9 phase 7/10 batch 296/469 10.67 batch/s elapsed 802s
+  epoch 9 phase 8/10 batch 27/469 10.67 batch/s elapsed 820s
+  epoch 9 phase 8/10 batch 227/469 10.67 batch/s elapsed 839s
+  epoch 9 phase 8/10 batch 427/469 10.67 batch/s elapsed 858s
+  epoch 9 phase 9/10 batch 158/469 10.67 batch/s elapsed 877s
+  epoch 9 phase 9/10 batch 358/469 10.67 batch/s elapsed 896s
+  epoch 9 phase 10/10 batch 89/469 10.66 batch/s elapsed 915s
+  epoch 9 phase 10/10 batch 289/469 10.66 batch/s elapsed 934s
+{"epoch": 9, "train_secs": 442.0, "steps_per_sec": 10.605, "train_loss": 0.0451, "train_ce": 0.0, "train_kl": 0.0, "embed_norm": 3.1623, "test_acc": 99.03, "test_acc_per_class": "99.6 99.8 99.6 98.9 99.6 99.2 99.0 98.3 98.3 97.9", "eval_secs": 34.3}
+  epoch 10 phase 1/10 batch 20/469 10.65 batch/s elapsed 987s
+  epoch 10 phase 1/10 batch 220/469 10.65 batch/s elapsed 1007s
+  epoch 10 phase 1/10 batch 420/469 10.65 batch/s elapsed 1026s
+  epoch 10 phase 2/10 batch 151/469 10.65 batch/s elapsed 1044s
+  epoch 10 phase 2/10 batch 351/469 10.65 batch/s elapsed 1063s
+  epoch 10 phase 3/10 batch 82/469 10.65 batch/s elapsed 1082s
+  epoch 10 phase 3/10 batch 282/469 10.65 batch/s elapsed 1101s
+  epoch 10 phase 4/10 batch 13/469 10.64 batch/s elapsed 1120s
+  epoch 10 phase 4/10 batch 213/469 10.64 batch/s elapsed 1139s
+  epoch 10 phase 4/10 batch 413/469 10.64 batch/s elapsed 1158s
+  epoch 10 phase 5/10 batch 144/469 10.64 batch/s elapsed 1177s
+  epoch 10 phase 5/10 batch 344/469 10.63 batch/s elapsed 1196s
+  epoch 10 phase 6/10 batch 75/469 10.63 batch/s elapsed 1215s
+  epoch 10 phase 6/10 batch 275/469 10.63 batch/s elapsed 1234s
+  epoch 10 phase 7/10 batch 6/469 10.63 batch/s elapsed 1253s
+CHECKPOINTED at epoch=9 phase=6 batch=81

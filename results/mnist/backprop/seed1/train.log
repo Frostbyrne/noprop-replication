@@ -11,3 +11,15 @@ FRESH {'dataset': 'mnist', 'method': 'backprop', 'seed': 1, 'T': 10, 'eta': 0.1,
 {"epoch": 3, "train_secs": 330.3, "steps_per_sec": 1.419, "train_loss": 0.4487, "train_ce": 0.4487, "train_acc_running": 98.07, "bp_alpha": "0.5524 0.5730 0.5440 0.5654 0.5030 0.6504 0.8165 0.8408 0.8274 0.8262", "embed_norm": 3.1623, "test_acc": 98.9, "test_acc_per_class": "99.2 100.0 99.4 98.9 99.3 99.1 97.6 98.4 99.3 97.6", "eval_secs": 21.3}
   epoch 4 phase 1/1 batch 193/469 1.42 batch/s elapsed 1195s
 CHECKPOINTED at epoch=3 phase=0 batch=285
+RESUMED epoch=3 phase=0 batch=285
+{"epoch": 4, "train_secs": 325.1, "steps_per_sec": 1.442, "train_loss": 0.3, "train_ce": 0.3, "train_acc_running": 98.3433, "bp_alpha": "0.5639 0.5697 0.5483 0.5527 0.5106 0.6390 0.8258 0.8625 0.8612 0.8658", "embed_norm": 3.1623, "test_acc": 98.52, "test_acc_per_class": "99.6 99.6 95.0 98.9 98.6 97.6 98.7 99.5 99.3 98.3", "eval_secs": 26.5}
+  epoch 5 phase 1/1 batch 16/469 1.47 batch/s elapsed 164s
+  epoch 5 phase 1/1 batch 216/469 1.47 batch/s elapsed 300s
+  epoch 5 phase 1/1 batch 416/469 1.47 batch/s elapsed 435s
+{"epoch": 5, "train_secs": 318.0, "steps_per_sec": 1.474, "train_loss": 0.2153, "train_ce": 0.2153, "train_acc_running": 98.4883, "bp_alpha": "0.5714 0.5785 0.5625 0.5559 0.5190 0.6468 0.8305 0.8730 0.8816 0.8910", "embed_norm": 3.1623, "test_acc": 98.87, "test_acc_per_class": "99.5 99.6 98.1 98.7 97.3 99.3 99.3 99.7 99.0 98.3", "test_acc_runs": "98.87 98.87 98.87 98.87 98.87", "test_acc_mean5": 98.87, "train_acc": 98.9917, "eval_secs": 256.5}
+  epoch 6 phase 1/1 batch 147/469 1.48 batch/s elapsed 827s
+  epoch 6 phase 1/1 batch 347/469 1.48 batch/s elapsed 961s
+{"epoch": 6, "train_secs": 316.7, "steps_per_sec": 1.48, "train_loss": 0.1625, "train_ce": 0.1625, "train_acc_running": 98.67, "bp_alpha": "0.5621 0.5664 0.5653 0.5533 0.5212 0.6457 0.8336 0.8773 0.8961 0.9078", "embed_norm": 3.1623, "test_acc": 99.15, "test_acc_per_class": "99.8 99.8 98.6 99.2 99.6 98.9 98.3 99.1 99.3 98.7", "eval_secs": 25.7}
+  epoch 7 phase 1/1 batch 78/469 1.48 batch/s elapsed 1122s
+  epoch 7 phase 1/1 batch 278/469 1.48 batch/s elapsed 1257s
+CHECKPOINTED at epoch=6 phase=0 batch=283

@@ -43,7 +43,29 @@
     10,
     0
    ]
+  },
+  {
+   "start_utc": "2026-12-07T18:02:12+00:00",
+   "github_run_id": "47885697824",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "nproc": 4,
+   "torch_threads": 2,
+   "torch": "2.15.0+cpu",
+   "python": "3.12.16",
+   "from": [
+    6,
+    10,
+    0
+   ],
+   "data_sha256": "55c41ac0f5a8c45648c69c8349247c8db8573ea50fafdc37b5123844f825fae0",
+   "end_utc": "2026-12-07T18:23:10+00:00",
+   "seconds": 1260.0,
+   "to": [
+    9,
+    6,
+    81
+   ]
   }
  ],
- "total_shard_seconds": 2510.9
+ "total_shard_seconds": 3770.9
 }

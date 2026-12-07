@@ -12,3 +12,30 @@ FRESH {'dataset': 'mnist', 'method': 'backprop', 'seed': 0, 'T': 10, 'eta': 0.1,
   epoch 4 phase 1/1 batch 193/469 1.60 batch/s elapsed 1067s
   epoch 4 phase 1/1 batch 393/469 1.59 batch/s elapsed 1193s
 CHECKPOINTED at epoch=3 phase=1 batch=0
+RESUMED epoch=3 phase=1 batch=0
+{"epoch": 4, "train_secs": 298.6, "steps_per_sec": 1.57, "train_loss": 0.3018, "train_ce": 0.3018, "train_acc_running": 98.2317, "bp_alpha": "0.4704 0.4710 0.4927 0.5272 0.5562 0.6189 0.8417 0.8681 0.8417 0.8494", "embed_norm": 3.1623, "test_acc": 98.68, "test_acc_per_class": "99.7 98.7 98.5 99.6 98.4 98.0 99.1 98.6 98.7 97.5", "eval_secs": 26.6}
+  epoch 5 phase 1/1 batch 200/469 1.45 batch/s elapsed 167s
+  epoch 5 phase 1/1 batch 400/469 1.45 batch/s elapsed 304s
+{"epoch": 5, "train_secs": 322.8, "steps_per_sec": 1.452, "train_loss": 0.2157, "train_ce": 0.2157, "train_acc_running": 98.4233, "bp_alpha": "0.4697 0.4709 0.4926 0.5275 0.5595 0.6242 0.8462 0.8811 0.8587 0.8693", "embed_norm": 3.1623, "test_acc": 98.99, "test_acc_per_class": "99.6 99.6 98.4 99.3 97.6 99.2 99.0 99.1 99.5 98.5", "test_acc_runs": "98.99 98.99 99.00 99.00 98.99", "test_acc_mean5": 98.994, "train_acc": 99.1167, "eval_secs": 255.6}
+  epoch 6 phase 1/1 batch 131/469 1.45 batch/s elapsed 697s
+  epoch 6 phase 1/1 batch 331/469 1.45 batch/s elapsed 836s
+{"epoch": 6, "train_secs": 326.2, "steps_per_sec": 1.437, "train_loss": 0.1634, "train_ce": 0.1634, "train_acc_running": 98.63, "bp_alpha": "0.4688 0.4706 0.4921 0.5250 0.5624 0.6246 0.8471 0.8922 0.8627 0.9016", "embed_norm": 3.1623, "test_acc": 99.18, "test_acc_per_class": "99.2 99.7 99.6 99.4 99.3 98.5 99.4 99.0 98.9 98.6", "eval_secs": 25.8}
+  epoch 7 phase 1/1 batch 62/469 1.45 batch/s elapsed 1002s
+  epoch 7 phase 1/1 batch 262/469 1.45 batch/s elapsed 1137s
+CHECKPOINTED at epoch=6 phase=0 batch=445
+RESUMED epoch=6 phase=0 batch=445
+{"epoch": 7, "train_secs": 314.4, "steps_per_sec": 1.491, "train_loss": 0.1266, "train_ce": 0.1266, "train_acc_running": 98.83, "bp_alpha": "0.4677 0.4708 0.4911 0.5234 0.5694 0.6269 0.8468 0.8986 0.8622 0.9268", "embed_norm": 3.1623, "test_acc": 99.16, "test_acc_per_class": "99.6 99.8 99.0 99.1 99.4 98.5 99.3 99.4 98.6 98.7", "eval_secs": 16.7}
+  epoch 8 phase 1/1 batch 176/469 1.90 batch/s elapsed 123s
+  epoch 8 phase 1/1 batch 376/469 1.90 batch/s elapsed 229s
+{"epoch": 8, "train_secs": 246.7, "steps_per_sec": 1.9, "train_loss": 0.1011, "train_ce": 0.1011, "train_acc_running": 98.9433, "bp_alpha": "0.4700 0.4709 0.4929 0.5244 0.5677 0.6295 0.8491 0.9035 0.8675 0.9331", "embed_norm": 3.1623, "test_acc": 99.32, "test_acc_per_class": "99.7 99.7 99.1 99.5 99.7 99.6 98.5 99.5 98.9 98.9", "eval_secs": 16.3}
+  epoch 9 phase 1/1 batch 107/469 1.90 batch/s elapsed 351s
+  epoch 9 phase 1/1 batch 307/469 1.90 batch/s elapsed 456s
+{"epoch": 9, "train_secs": 246.7, "steps_per_sec": 1.9, "train_loss": 0.084, "train_ce": 0.084, "train_acc_running": 98.9833, "bp_alpha": "0.4685 0.4675 0.4918 0.5050 0.5712 0.6184 0.8487 0.9079 0.8740 0.9366", "embed_norm": 3.1623, "test_acc": 99.28, "test_acc_per_class": "99.7 99.4 99.5 99.5 99.5 99.3 99.0 99.5 99.1 98.3", "eval_secs": 17.0}
+  epoch 10 phase 1/1 batch 38/469 1.90 batch/s elapsed 577s
+  epoch 10 phase 1/1 batch 238/469 1.90 batch/s elapsed 682s
+  epoch 10 phase 1/1 batch 438/469 1.90 batch/s elapsed 788s
+{"epoch": 10, "train_secs": 246.3, "steps_per_sec": 1.903, "train_loss": 0.0709, "train_ce": 0.0709, "train_acc_running": 99.09, "bp_alpha": "0.4514 0.4647 0.4850 0.5164 0.5901 0.6303 0.8455 0.9131 0.8761 0.9444", "embed_norm": 3.1623, "test_acc": 99.24, "test_acc_per_class": "99.9 99.9 98.7 98.6 99.7 99.7 99.1 99.3 99.3 98.2", "test_acc_runs": "99.24 99.25 99.26 99.25 99.23", "test_acc_mean5": 99.246, "train_acc": 99.5717, "eval_secs": 182.6}
+  epoch 11 phase 1/1 batch 169/469 1.90 batch/s elapsed 1075s
+  epoch 11 phase 1/1 batch 369/469 1.90 batch/s elapsed 1180s
+{"epoch": 11, "train_secs": 246.7, "steps_per_sec": 1.9, "train_loss": 0.0595, "train_ce": 0.0595, "train_acc_running": 99.1933, "bp_alpha": "0.4557 0.4603 0.4759 0.5136 0.5840 0.6312 0.8468 0.9152 0.8849 0.9509", "embed_norm": 3.1623, "test_acc": 99.36, "test_acc_per_class": "99.6 99.6 99.4 99.8 99.4 98.8 99.2 99.1 99.6 99.0", "eval_secs": 17.3}
+CHECKPOINTED at epoch=11 phase=0 batch=18

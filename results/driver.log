@@ -41,3 +41,16 @@ RuntimeError: gh run view 47839431640 -R Frostbyrne/noprop-replication --json st
 11:10:00 shard ok mnist-backprop-s0 run 47870177483: epochs 3/25 phase 1 batch 0 rate 15.938 block-steps/s
 11:10:01 shard ok mnist-backprop-s1 run 47870207841: epochs 3/25 phase 0 batch 285 rate 14.223 block-steps/s
 11:10:11 dispatched mnist-backprop-s2 -> run 47875422291 (resume None, target 25), active was 0
+11:10:20 dispatched mnist-backprop-s0 -> run 47875452557 (resume 47870177483, target 25), active was 1
+11:35:32 shard ok mnist-backprop-s0 run 47875452557: epochs 6/25 phase 0 batch 445 rate 14.547 block-steps/s
+11:35:33 shard ok mnist-backprop-s2 run 47875422291: epochs 2/25 phase 0 batch 351 rate 10.7 block-steps/s
+11:35:43 dispatched mnist-backprop-s2 -> run 47880624102 (resume 47875422291, target 25), active was 0
+11:35:52 dispatched mnist-backprop-s1 -> run 47880656366 (resume 47870207841, target 25), active was 1
+12:01:19 shard ok mnist-backprop-s1 run 47880656366: epochs 6/20 phase 0 batch 283 rate 14.791 block-steps/s
+12:01:21 shard ok mnist-backprop-s2 run 47880624102: epochs 7/20 phase 0 batch 260 rate 22.822 block-steps/s
+12:01:32 dispatched mnist-noprop-s0 -> run 47885697824 (resume 47864747800, target 20), active was 0
+12:01:41 dispatched mnist-backprop-s0 -> run 47885729748 (resume 47875452557, target 20), active was 1
+12:26:53 shard ok mnist-backprop-s0 run 47885729748: epochs 11/20 phase 0 batch 18 rate 19.013 block-steps/s
+12:26:55 shard ok mnist-noprop-s0 run 47885697824: epochs 9/20 phase 6 batch 81 rate 10.628 block-steps/s
+12:27:05 dispatched mnist-backprop-s1 -> run 47890738810 (resume 47880656366, target 20), active was 0
+12:27:14 dispatched mnist-noprop-s1 -> run 47890767834 (resume 47864778217, target 20), active was 1
