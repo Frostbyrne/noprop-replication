@@ -60,3 +60,12 @@ RuntimeError: gh run view 47839431640 -R Frostbyrne/noprop-replication --json st
 12:57:53 dispatched mnist-backprop-s2 -> run 47896771548 (resume 47880624102, target 20), active was 1
 13:15:28 shard ok mnist-noprop-s2 run 47895758482: epochs 10/20 phase 0 batch 268 rate 14.634 block-steps/s
 13:28:13 shard ok mnist-backprop-s2 run 47896771548: epochs 9/20 phase 1 batch 0 rate 11.084 block-steps/s
+13:57:06 Actions status recovered; starting driver
+13:57:16 dispatched mnist-noprop-s0 -> run 47905615994 (resume 47885697824, target 20), active was 0
+13:57:25 dispatched mnist-backprop-s1 -> run 47905646639 (resume 47890738810, target 20), active was 1
+14:20:29 shard ok mnist-backprop-s1 run 47905646639: epochs 14/20 phase 0 batch 168 rate 24.489 block-steps/s
+14:20:32 shard ok mnist-noprop-s0 run 47905615994: epochs 12/20 phase 4 batch 162 rate 14.075 block-steps/s
+14:20:42 dispatched mnist-backprop-s2 -> run 47910259611 (resume 47896771548, target 20), active was 0
+14:20:51 dispatched mnist-noprop-s1 -> run 47910288934 (resume 47890767834, target 20), active was 1
+14:43:55 shard ok mnist-backprop-s2 run 47910259611: epochs 11/20 phase 0 batch 452 rate 10.829 block-steps/s
+14:43:58 shard ok mnist-noprop-s1 run 47910288934: epochs 12/20 phase 10 batch 0 rate 11.236 block-steps/s
