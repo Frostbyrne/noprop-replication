@@ -2,3 +2,6 @@
 __pycache__/
 data/
 *.pt
+results/driver_state.json.tmp
+out/
+.pytest_cache/

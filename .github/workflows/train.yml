@@ -1,0 +1,121 @@
+name: train
+run-name: train ${{ inputs.run }} to ${{ inputs.epochs }} ep (resume ${{ inputs.resume_run_id || 'fresh' }}) [${{ inputs.tag }}]
+on:
+  workflow_dispatch:
+    inputs:
+      run:
+        description: "Run key from .github/plans/runs.json (one run per dispatch; the driver chains shards)"
+        required: true
+      epochs:
+        description: "Target epoch count (empty = paper epochs for that run)"
+        required: false
+        default: ""
+      resume_run_id:
+        description: "Run id of the previous shard (download its ckpt/metrics artifacts); empty = fresh start"
+        required: false
+        default: ""
+      tag:
+        description: "Free-form tag (the driver uses it to find the run id it dispatched)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  actions: read   # cross-run artifact download for resume
+
+# Shared Actions account: <= 2 concurrent jobs, every job < 30 min. A newer
+# dispatch for the same run keys supersedes (cancels) an older one.
+concurrency:
+  group: train-${{ inputs.run }}
+  cancel-in-progress: true
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        run: ["${{ inputs.run }}"]
+    name: ${{ matrix.run }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-ci.txt
+      - name: Install pinned CPU torch
+        run: |
+          pip install --no-cache-dir -r requirements-ci.txt
+          python -c "import torch, torchvision; print(torch.__version__, torchvision.__version__, torch.get_num_threads())"
+          nproc; lscpu | grep -E 'Model name|^CPU\(s\)|Flags' | cut -c1-200
+      - name: Resolve run config
+        id: cfg
+        env:
+          RUN: ${{ matrix.run }}
+          EPOCHS: ${{ inputs.epochs }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          r = json.load(open(".github/plans/runs.json"))["runs"][os.environ["RUN"]]
+          print("args=" + r["args"])
+          print("epochs=" + (os.environ["EPOCHS"] or str(r["paper_epochs"])))
+          print("dataset=" + r["args"].split("--dataset ")[1].split()[0])
+          PY
+      - name: Cache dataset
+        uses: actions/cache@v4
+        with:
+          path: data
+          key: data-${{ steps.cfg.outputs.dataset }}-v1
+      - name: Fetch previous shard checkpoint
+        if: inputs.resume_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: ckpt-${{ matrix.run }}
+          path: out
+          run-id: ${{ inputs.resume_run_id }}
+          github-token: ${{ github.token }}
+      - name: Fetch previous shard metrics
+        if: inputs.resume_run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: metrics-${{ matrix.run }}
+          path: out
+          run-id: ${{ inputs.resume_run_id }}
+          github-token: ${{ github.token }}
+      - name: Train (one <=21-min shard)
+        timeout-minutes: 25
+        env:
+          PYTHONPATH: src
+          ARGS: ${{ steps.cfg.outputs.args }}
+          EPOCHS: ${{ steps.cfg.outputs.epochs }}
+        run: |
+          set +e
+          mkdir -p out
+          python -u -m noprop.train $ARGS --epochs "$EPOCHS" --budget 1260 --out out 2>&1 | tee -a out/train.log
+          code=${PIPESTATUS[0]}
+          echo "exit code $code"
+          if [ "$code" -ne 0 ] && [ "$code" -ne 75 ]; then exit "$code"; fi
+          cat out/status.json
+      - name: Upload checkpoint
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ckpt-${{ matrix.run }}
+          path: out/ckpt.pt
+          if-no-files-found: warn
+          retention-days: 10
+          compression-level: 1
+      - name: Upload metrics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: metrics-${{ matrix.run }}
+          path: |
+            out/*.csv
+            out/*.json
+            out/train.log
+          if-no-files-found: warn
+          retention-days: 60
