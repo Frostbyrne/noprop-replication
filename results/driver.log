@@ -1,0 +1,2 @@
+08:14:11 dispatched mnist-noprop-s0 -> run 47839431640 (resume None, target 100), active was 0
+08:14:19 dispatched mnist-backprop-s0 -> run 47839460650 (resume None, target 100), active was 1
