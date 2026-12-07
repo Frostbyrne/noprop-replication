@@ -25,3 +25,12 @@ RuntimeError: gh run view 47839431640 -R Frostbyrne/noprop-replication --json st
 09:04:23 shard ok mnist-noprop-s1 run 47845382466: epochs 4/25 phase 10 batch 0 rate 23.025 block-steps/s
 09:04:32 dispatched mnist-noprop-s2 -> run 47849498079 (resume None, target 25), active was 0
 09:04:41 dispatched mnist-backprop-s2 -> run 47849527320 (resume None, target 25), active was 1
+09:29:53 shard ok mnist-backprop-s2 run 47849527320: epochs 3/25 phase 0 batch 313 rate 14.535 block-steps/s
+09:29:54 shard ok mnist-noprop-s2 run 47849498079: epochs 2/25 phase 7 batch 73 rate 10.694 block-steps/s
+09:30:04 dispatched mnist-noprop-s2 -> run 47854787766 (resume 47849498079, target 25), active was 0
+09:30:13 dispatched mnist-backprop-s0 -> run 47854817505 (resume 47839460650, target 25), active was 1
+09:35:24 ERROR (will retry): gh run view 47854787766 -R Frostbyrne/noprop-replication --json status,conclusion: failed to get run: Get "https://api.github.com/repos/Frostbyrne/noprop-replication/actions/runs/47854787766?exclude_pull_requests=true": net/http: TLS handshake timeout
+10:18:10 shard ok mnist-backprop-s0 run 47854817505: epochs 6/25 phase 0 batch 49 rate 12.061 block-steps/s
+10:18:12 shard ok mnist-noprop-s2 run 47854787766: epochs 7/25 phase 1 batch 449 rate 22.026 block-steps/s
+10:18:23 dispatched mnist-noprop-s0 -> run 47864747800 (resume 47839431640, target 25), active was 0
+10:18:32 dispatched mnist-noprop-s1 -> run 47864778217 (resume 47845382466, target 25), active was 1

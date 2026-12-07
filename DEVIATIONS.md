@@ -35,6 +35,7 @@ so each choice can be checked.
 | D3 | Block output û = softmax(head logits) · W_Embed | §2.3.2 / Fig. 5. |
 | D4 | Every block has its own image encoder (input "broadcast") | §2.3.2; also required by the Table 5 count. |
 | D5 | Output layer p̂_out = Linear(d, m) shared, not per block | Eq. 14. |
+| D6 | **Backprop baseline: p̂_out initialised to W_Embed (identity for one-hot), bias 0** (`--out_init embed`). NoProp-DT keeps PyTorch's default init. The paper does not state any initialisation. | With PyTorch's default Linear init, the literal baseline (softmax head → convex mixing → Linear → CE) trains into a **dead-class state**: each block's softmax output saturates on a simplex vertex, and a random p̂_out maps only 3–5 of the 10 vertices to distinct classes at init (measured over 10 seeds). On MNIST all three seeds plateaued at 70–79% test accuracy after 3–6 epochs, with 2–3 classes at ≈0% and the rest at ≈99% (per-class log, `results/mnist/backprop-defaultinit/`). On synthetic data the identity init reaches 99–100% within 50 steps, versus 55% after 200 steps for the default init. This contradicts the paper's 99.46%, so we treat the default-init baseline as a non-informative failure of an unstated detail rather than as the paper's baseline. The default-init runs were stopped and kept as evidence; they are **not** used in any comparison. Prototype-embedding backprop (ablation only) keeps the default init, because W_Embed there is a matrix of standardised images. |
 
 ## Training protocol
 

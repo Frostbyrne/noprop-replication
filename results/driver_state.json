@@ -1,34 +1,43 @@
 {
  "runs": {
-  "mnist-backprop-s0": {
-   "done": false,
-   "epochs_done": 3,
+  "mnist-backprop-defaultinit-s0": {
+   "done": true,
+   "epochs_done": 6,
    "failed_runs": [
     47845136670
    ],
    "fails": 0,
    "inflight": null,
-   "last_good": 47839460650,
+   "last_good": 47854817505,
+   "last_rate": 12.061,
    "note_first_shard": "conclusion=failure only from setup-python pip-cache post-step; training+artifacts OK, accepted manually",
-   "shards": 1,
+   "note_stopped": "stopped 2026-12-07: default p_out init causes dead classes (D6); superseded by mnist-backprop-s0 with --out_init embed",
+   "prev_good": 47839460650,
+   "shards": 2,
    "target": 25
   },
-  "mnist-backprop-s1": {
-   "done": false,
+  "mnist-backprop-defaultinit-s1": {
+   "done": true,
    "epochs_done": 4,
    "fails": 0,
    "inflight": null,
    "last_good": 47845410594,
    "last_rate": 22.966,
+   "note_stopped": "stopped 2026-12-07: default p_out init causes dead classes (D6); superseded by mnist-backprop-s1 with --out_init embed",
    "prev_good": null,
    "shards": 1,
    "target": 25
   },
-  "mnist-backprop-s2": {
-   "done": false,
-   "epochs_done": 0,
-   "inflight": 47849527320,
-   "last_good": null,
+  "mnist-backprop-defaultinit-s2": {
+   "done": true,
+   "epochs_done": 3,
+   "fails": 0,
+   "inflight": null,
+   "last_good": 47849527320,
+   "last_rate": 14.535,
+   "note_stopped": "stopped 2026-12-07: default p_out init causes dead classes (D6); superseded by mnist-backprop-s2 with --out_init embed",
+   "prev_good": null,
+   "shards": 1,
    "target": 25
   },
   "mnist-noprop-s0": {
@@ -38,7 +47,7 @@
     47845106257
    ],
    "fails": 0,
-   "inflight": null,
+   "inflight": 47864747800,
    "last_good": 47839431640,
    "note_first_shard": "conclusion=failure only from setup-python pip-cache post-step; training+artifacts OK, accepted manually",
    "shards": 1,
@@ -48,7 +57,7 @@
    "done": false,
    "epochs_done": 4,
    "fails": 0,
-   "inflight": null,
+   "inflight": 47864778217,
    "last_good": 47845382466,
    "last_rate": 23.025,
    "prev_good": null,
@@ -57,9 +66,13 @@
   },
   "mnist-noprop-s2": {
    "done": false,
-   "epochs_done": 0,
-   "inflight": 47849498079,
-   "last_good": null,
+   "epochs_done": 7,
+   "fails": 0,
+   "inflight": null,
+   "last_good": 47854787766,
+   "last_rate": 22.026,
+   "prev_good": 47849498079,
+   "shards": 2,
    "target": 25
   }
  }

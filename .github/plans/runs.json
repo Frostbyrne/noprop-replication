@@ -1,5 +1,5 @@
 {
- "comment": "run key -> train.py args. priority: 1=P1 MNIST, 2=P2 CIFAR-10, 3=P3 CIFAR-100, 4=P4 ablations. paper_epochs = Table 4 (P4 ablations: reduced budget per SPEC 4.3).",
+ "comment": "run key -> train.py args. priority: 1=P1 MNIST, 2=P2 CIFAR-10, 3=P3 CIFAR-100, 4=P4 ablations. paper_epochs = Table 4 (P4 ablations: reduced budget per SPEC 4.3). Backprop runs use --out_init embed (p_out initialised to W_embed; DEVIATIONS D6) except prototype (p_out default init).",
  "runs": {
   "mnist-noprop-s0": {
    "args": "--dataset mnist --method noprop --seed 0",
@@ -8,7 +8,7 @@
    "paper_epochs": 100
   },
   "mnist-backprop-s0": {
-   "args": "--dataset mnist --method backprop --seed 0",
+   "args": "--dataset mnist --method backprop --seed 0 --out_init embed",
    "result_dir": "results/mnist/backprop/seed0",
    "priority": 1,
    "paper_epochs": 100
@@ -20,7 +20,7 @@
    "paper_epochs": 100
   },
   "mnist-backprop-s1": {
-   "args": "--dataset mnist --method backprop --seed 1",
+   "args": "--dataset mnist --method backprop --seed 1 --out_init embed",
    "result_dir": "results/mnist/backprop/seed1",
    "priority": 1,
    "paper_epochs": 100
@@ -32,7 +32,7 @@
    "paper_epochs": 100
   },
   "mnist-backprop-s2": {
-   "args": "--dataset mnist --method backprop --seed 2",
+   "args": "--dataset mnist --method backprop --seed 2 --out_init embed",
    "result_dir": "results/mnist/backprop/seed2",
    "priority": 1,
    "paper_epochs": 100
@@ -44,7 +44,7 @@
    "paper_epochs": 150
   },
   "cifar10-backprop-s0": {
-   "args": "--dataset cifar10 --method backprop --seed 0",
+   "args": "--dataset cifar10 --method backprop --seed 0 --out_init embed",
    "result_dir": "results/cifar10/backprop/seed0",
    "priority": 2,
    "paper_epochs": 150
@@ -56,7 +56,7 @@
    "paper_epochs": 150
   },
   "cifar10-backprop-s1": {
-   "args": "--dataset cifar10 --method backprop --seed 1",
+   "args": "--dataset cifar10 --method backprop --seed 1 --out_init embed",
    "result_dir": "results/cifar10/backprop/seed1",
    "priority": 2,
    "paper_epochs": 150
@@ -68,7 +68,7 @@
    "paper_epochs": 150
   },
   "cifar10-backprop-s2": {
-   "args": "--dataset cifar10 --method backprop --seed 2",
+   "args": "--dataset cifar10 --method backprop --seed 2 --out_init embed",
    "result_dir": "results/cifar10/backprop/seed2",
    "priority": 2,
    "paper_epochs": 150
@@ -80,7 +80,7 @@
    "paper_epochs": 150
   },
   "cifar100-backprop-s0": {
-   "args": "--dataset cifar100 --method backprop --seed 0",
+   "args": "--dataset cifar100 --method backprop --seed 0 --out_init embed",
    "result_dir": "results/cifar100/backprop/seed0",
    "priority": 3,
    "paper_epochs": 150
@@ -92,7 +92,7 @@
    "paper_epochs": 150
   },
   "cifar100-backprop-s1": {
-   "args": "--dataset cifar100 --method backprop --seed 1",
+   "args": "--dataset cifar100 --method backprop --seed 1 --out_init embed",
    "result_dir": "results/cifar100/backprop/seed1",
    "priority": 3,
    "paper_epochs": 150
@@ -104,7 +104,7 @@
    "paper_epochs": 150
   },
   "cifar100-backprop-s2": {
-   "args": "--dataset cifar100 --method backprop --seed 2",
+   "args": "--dataset cifar100 --method backprop --seed 2 --out_init embed",
    "result_dir": "results/cifar100/backprop/seed2",
    "priority": 3,
    "paper_epochs": 150
@@ -134,7 +134,7 @@
    "paper_epochs": 25
   },
   "mnist-backprop-dim20-s0": {
-   "args": "--dataset mnist --method backprop --seed 0 --embed dim --embed_dim 20",
+   "args": "--dataset mnist --method backprop --seed 0 --embed dim --embed_dim 20 --out_init embed",
    "result_dir": "results/mnist/backprop-dim20/seed0",
    "priority": 4,
    "paper_epochs": 25
@@ -146,13 +146,13 @@
    "paper_epochs": 25
   },
   "mnist-backprop-T5-s0": {
-   "args": "--dataset mnist --method backprop --seed 0 --T 5",
+   "args": "--dataset mnist --method backprop --seed 0 --T 5 --out_init embed",
    "result_dir": "results/mnist/backprop-T5/seed0",
    "priority": 4,
    "paper_epochs": 25
   },
   "mnist-backprop-T20-s0": {
-   "args": "--dataset mnist --method backprop --seed 0 --T 20",
+   "args": "--dataset mnist --method backprop --seed 0 --T 20 --out_init embed",
    "result_dir": "results/mnist/backprop-T20/seed0",
    "priority": 4,
    "paper_epochs": 25
@@ -182,7 +182,7 @@
    "paper_epochs": 25
   },
   "mnist-backprop-dim20-s1": {
-   "args": "--dataset mnist --method backprop --seed 1 --embed dim --embed_dim 20",
+   "args": "--dataset mnist --method backprop --seed 1 --embed dim --embed_dim 20 --out_init embed",
    "result_dir": "results/mnist/backprop-dim20/seed1",
    "priority": 4,
    "paper_epochs": 25
@@ -194,13 +194,13 @@
    "paper_epochs": 25
   },
   "mnist-backprop-T5-s1": {
-   "args": "--dataset mnist --method backprop --seed 1 --T 5",
+   "args": "--dataset mnist --method backprop --seed 1 --T 5 --out_init embed",
    "result_dir": "results/mnist/backprop-T5/seed1",
    "priority": 4,
    "paper_epochs": 25
   },
   "mnist-backprop-T20-s1": {
-   "args": "--dataset mnist --method backprop --seed 1 --T 20",
+   "args": "--dataset mnist --method backprop --seed 1 --T 20 --out_init embed",
    "result_dir": "results/mnist/backprop-T20/seed1",
    "priority": 4,
    "paper_epochs": 25
@@ -230,7 +230,7 @@
    "paper_epochs": 25
   },
   "mnist-backprop-dim20-s2": {
-   "args": "--dataset mnist --method backprop --seed 2 --embed dim --embed_dim 20",
+   "args": "--dataset mnist --method backprop --seed 2 --embed dim --embed_dim 20 --out_init embed",
    "result_dir": "results/mnist/backprop-dim20/seed2",
    "priority": 4,
    "paper_epochs": 25
@@ -242,13 +242,13 @@
    "paper_epochs": 25
   },
   "mnist-backprop-T5-s2": {
-   "args": "--dataset mnist --method backprop --seed 2 --T 5",
+   "args": "--dataset mnist --method backprop --seed 2 --T 5 --out_init embed",
    "result_dir": "results/mnist/backprop-T5/seed2",
    "priority": 4,
    "paper_epochs": 25
   },
   "mnist-backprop-T20-s2": {
-   "args": "--dataset mnist --method backprop --seed 2 --T 20",
+   "args": "--dataset mnist --method backprop --seed 2 --T 20 --out_init embed",
    "result_dir": "results/mnist/backprop-T20/seed2",
    "priority": 4,
    "paper_epochs": 25
@@ -260,10 +260,31 @@
    "paper_epochs": 10
   },
   "mnist-backprop-alpha0-s0": {
-   "args": "--dataset mnist --method backprop --seed 0 --bp_alpha_init 0",
+   "args": "--dataset mnist --method backprop --seed 0 --bp_alpha_init 0 --out_init embed",
    "result_dir": "results/mnist/backprop-alphainit0/seed0",
    "priority": 4,
    "paper_epochs": 10
+  },
+  "mnist-backprop-defaultinit-s0": {
+   "args": "--dataset mnist --method backprop --seed 0",
+   "result_dir": "results/mnist/backprop-defaultinit/seed0",
+   "priority": 9,
+   "paper_epochs": 100,
+   "note": "literal baseline with PyTorch-default p_out init: dead-class pathology (DEVIATIONS D6); stopped, kept as evidence"
+  },
+  "mnist-backprop-defaultinit-s1": {
+   "args": "--dataset mnist --method backprop --seed 1",
+   "result_dir": "results/mnist/backprop-defaultinit/seed1",
+   "priority": 9,
+   "paper_epochs": 100,
+   "note": "literal baseline with PyTorch-default p_out init: dead-class pathology (DEVIATIONS D6); stopped, kept as evidence"
+  },
+  "mnist-backprop-defaultinit-s2": {
+   "args": "--dataset mnist --method backprop --seed 2",
+   "result_dir": "results/mnist/backprop-defaultinit/seed2",
+   "priority": 9,
+   "paper_epochs": 100,
+   "note": "literal baseline with PyTorch-default p_out init: dead-class pathology (DEVIATIONS D6); stopped, kept as evidence"
   }
  }
 }

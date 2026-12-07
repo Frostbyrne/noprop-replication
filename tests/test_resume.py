@@ -40,3 +40,23 @@ def test_extend_epochs_and_config_guard(tmp_path):
     with pytest.raises(SystemExit) as e:
         train.main(["--dataset", "synthetic", "--T", "4", "--epochs", "3", "--out", str(tmp_path / "c")])
     assert "config mismatch" in str(e.value.code)
+
+
+def test_out_init_embed_and_legacy_checkpoint(tmp_path):
+    # backprop with --out_init embed: p_out starts as the identity on one-hot embeddings
+    assert run(tmp_path / "e", ["--method", "backprop", "--out_init", "embed", "--epochs", "0"]) == 0
+    ck = torch.load(tmp_path / "e" / "ckpt.pt", weights_only=False)
+    assert torch.equal(ck["model"]["out.weight"], torch.eye(10))
+    assert torch.equal(ck["model"]["out.bias"], torch.zeros(10))
+    # a checkpoint written before out_init existed resumes as out_init=default, and is refused for embed
+    assert run(tmp_path / "f", ["--method", "noprop", "--epochs", "0"]) == 0
+    p = tmp_path / "f" / "ckpt.pt"
+    ck = torch.load(p, weights_only=False)
+    del ck["config"]["out_init"]
+    torch.save(ck, p)
+    assert run(tmp_path / "f", ["--method", "noprop", "--epochs", "0"]) == 0
+    with pytest.raises(SystemExit) as e:
+        train.main(["--dataset", "synthetic", "--T", "3", "--epochs", "0", "--full_eval_every", "2",
+                    "--eval_runs", "2", "--eval_bs", "256", "--threads", "2", "--out", str(tmp_path / "f"),
+                    "--method", "noprop", "--out_init", "embed"])
+    assert "config mismatch" in str(e.value.code)

@@ -28,7 +28,9 @@ from .model import Net, noprop_block_loss
 from .schedule import cosine_schedule
 
 CONFIG_KEYS = ["dataset", "method", "seed", "T", "eta", "lr", "wd", "batch", "embed", "embed_dim",
-               "clip_max", "bp_alpha_init", "n_train_subset", "full_eval_every", "eval_runs"]
+               "clip_max", "bp_alpha_init", "n_train_subset", "full_eval_every", "eval_runs", "out_init"]
+# keys added after the first checkpoints were written: value implied when absent from an old checkpoint
+LEGACY_DEFAULTS = {"out_init": "default"}
 
 
 def parse(argv=None):
@@ -46,6 +48,8 @@ def parse(argv=None):
     p.add_argument("--embed_dim", type=int, default=20)
     p.add_argument("--clip_max", type=float, default=0.999)
     p.add_argument("--bp_alpha_init", type=float, default=0.5)
+    p.add_argument("--out_init", choices=["default", "embed"], default="default",
+                   help="init of p_out = Linear(d, m): PyTorch default, or weight = W_embed (identity for one-hot), bias 0")
     p.add_argument("--n_train_subset", type=int, default=0, help="smoke tests only: use first n training images")
     p.add_argument("--full_eval_every", type=int, default=5)
     p.add_argument("--eval_runs", type=int, default=5)
@@ -102,7 +106,8 @@ def main(argv=None):
     ckpt_path = os.path.join(a.out, "ckpt.pt")
     ck = torch.load(ckpt_path, weights_only=False) if os.path.exists(ckpt_path) else None
     if ck is not None:
-        diff = {k: (ck["config"].get(k), cfg[k]) for k in CONFIG_KEYS if ck["config"].get(k) != cfg[k]}
+        old = {**LEGACY_DEFAULTS, **ck["config"]}
+        diff = {k: (old.get(k), cfg[k]) for k in CONFIG_KEYS if old.get(k) != cfg[k]}
         if diff:
             raise SystemExit(f"config mismatch with checkpoint: {diff}")
 
@@ -114,6 +119,10 @@ def main(argv=None):
     torch.manual_seed(a.seed)
     protos = D.prototypes(xtr, ytr, m) if a.embed == "prototype" else None
     net = Net(in_ch, hw, m, a.T, a.embed, a.embed_dim, protos, a.bp_alpha_init)
+    if a.out_init == "embed":
+        with torch.no_grad():
+            net.out.weight.copy_(net.W_embed)
+            net.out.bias.zero_()
     sched = cosine_schedule(a.T, clip_max=a.clip_max)
     if a.method == "noprop":
         opts = [torch.optim.AdamW(net.block_params(t), lr=a.lr, weight_decay=a.wd) for t in range(1, a.T + 1)]
