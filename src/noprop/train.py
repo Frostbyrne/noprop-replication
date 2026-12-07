@@ -69,21 +69,27 @@ def cpu_model():
 
 
 @torch.no_grad()
-def evaluate(net, sched, method, x, y, seeds, bs):
-    """Accuracy for each inference seed (stochastic z_0 and, for NoProp, eps_t)."""
+def evaluate(net, sched, method, x, y, seeds, bs, per_class=False):
+    """Accuracy for each inference seed (stochastic z_0 and, for NoProp, eps_t).
+    per_class=True additionally returns per-class accuracy of the first seed."""
     was = net.training
     net.eval()
-    accs = []
+    accs, pc = [], None
     for s in seeds:
         g = torch.Generator().manual_seed(s)
         correct = 0
+        preds = []
         for i in range(0, len(y), bs):
             xb = x[i:i + bs]
             logits = net.noprop_infer(xb, sched, g) if method == "noprop" else net.bp_forward(xb, g)
-            correct += (logits.argmax(1) == y[i:i + bs]).sum().item()
+            preds.append(logits.argmax(1))
+            correct += (preds[-1] == y[i:i + bs]).sum().item()
         accs.append(100.0 * correct / len(y))
+        if per_class and pc is None:
+            pr = torch.cat(preds)
+            pc = [100.0 * (pr[y == c] == c).float().mean().item() for c in range(int(y.max()) + 1)]
     net.train(was)
-    return accs
+    return (accs, pc) if per_class else accs
 
 
 def main(argv=None):
@@ -260,8 +266,12 @@ def main(argv=None):
             row["bp_alpha"] = " ".join(f"{v:.4f}" for v in torch.tanh(net.w.detach()).tolist())
         row["embed_norm"] = net.W_embed.detach().norm().item()
         seeds = eval_seeds if full else eval_seeds[:1]
-        te = evaluate(net, sched, a.method, xte, yte, seeds, a.eval_bs)
+        te, pc = evaluate(net, sched, a.method, xte, yte, seeds, a.eval_bs, per_class=True)
         row["test_acc"] = te[0]
+        if len(pc) <= 10:
+            row["test_acc_per_class"] = " ".join(f"{v:.1f}" for v in pc)
+        else:
+            row["test_classes_below_10pct"] = sum(v < 10 for v in pc)
         if full:
             row["test_acc_runs"] = " ".join(f"{v:.2f}" for v in te)
             row["test_acc_mean5"] = sum(te) / len(te)

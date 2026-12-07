@@ -1,0 +1,1 @@
+{"epochs_done": 4, "epochs_target": 25, "done": false, "phase": 10, "batch": 0, "batches_per_phase": 469, "phases": 10, "shard_batches": 23450, "shard_train_secs": 1018.5, "shard_block_steps_per_sec": 23.025}

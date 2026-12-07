@@ -11,21 +11,25 @@
    "last_good": 47839460650,
    "note_first_shard": "conclusion=failure only from setup-python pip-cache post-step; training+artifacts OK, accepted manually",
    "shards": 1,
-   "target": 100
+   "target": 25
   },
   "mnist-backprop-s1": {
    "done": false,
-   "epochs_done": 0,
+   "epochs_done": 4,
+   "fails": 0,
    "inflight": null,
-   "last_good": null,
-   "target": 100
+   "last_good": 47845410594,
+   "last_rate": 22.966,
+   "prev_good": null,
+   "shards": 1,
+   "target": 25
   },
   "mnist-backprop-s2": {
    "done": false,
    "epochs_done": 0,
-   "inflight": null,
+   "inflight": 47849527320,
    "last_good": null,
-   "target": 100
+   "target": 25
   },
   "mnist-noprop-s0": {
    "done": false,
@@ -38,21 +42,25 @@
    "last_good": 47839431640,
    "note_first_shard": "conclusion=failure only from setup-python pip-cache post-step; training+artifacts OK, accepted manually",
    "shards": 1,
-   "target": 100
+   "target": 25
   },
   "mnist-noprop-s1": {
    "done": false,
-   "epochs_done": 0,
+   "epochs_done": 4,
+   "fails": 0,
    "inflight": null,
-   "last_good": null,
-   "target": 100
+   "last_good": 47845382466,
+   "last_rate": 23.025,
+   "prev_good": null,
+   "shards": 1,
+   "target": 25
   },
   "mnist-noprop-s2": {
    "done": false,
    "epochs_done": 0,
-   "inflight": null,
+   "inflight": 47849498079,
    "last_good": null,
-   "target": 100
+   "target": 25
   }
  }
 }
