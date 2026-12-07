@@ -105,3 +105,8 @@ RuntimeError: gh run view 47839431640 -R Frostbyrne/noprop-replication --json st
 17:30:30 dispatched cifar10-noprop-s0 -> run 47945000245 (resume None, target 20), active was 1
 17:32:03 shard ok mnist-noprop-s2 run 47942103412: epochs 20/20 phase 0 batch 0 rate 14.654 block-steps/s
 17:32:14 dispatched cifar10-backprop-s0 -> run 47945283797 (resume None, target 20), active was 1
+17:56:35 shard FAILED cifar10-noprop-s0 run 47945000245: failure (fails=1)
+17:56:45 dispatched cifar10-noprop-s0 -> run 47949155756 (resume None, target 20), active was 1
+17:58:16 shard FAILED cifar10-backprop-s0 run 47945283797: failure (fails=1)
+17:58:26 dispatched cifar10-backprop-s0 -> run 47949401353 (resume None, target 20), active was 1
+17:59:15 driver stopped manually; CIFAR-10 s0 retries cancelled (dataset download > 25 min on runner); end of this round

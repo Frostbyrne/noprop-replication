@@ -6,7 +6,7 @@ All training runs on CPU-only GitHub Actions runners. The work is split into res
 
 **Status (2026-12-07): reduced budget.**
 - MNIST: 3 seeds × {NoProp-DT, backprop} with one-hot labels, trained to **20 of the paper's 100 epochs**. The LR is constant, so a 20-epoch run is an exact prefix of the 100-epoch run and can be extended from its checkpoint.
-- CIFAR-10: seed 0 only, a few epochs, as a smoke check.
+- CIFAR-10: not run. The two seed-0 shards started after MNIST finished both hit the 25-minute step timeout while torchvision was still downloading CIFAR-10 from its source on the runner (≈91% after 25 min). No CIFAR training happened. Next step: a separate, cached dataset-fetch job or a faster mirror.
 - Not run (budget): CIFAR-100, the embedding/T/schedule ablations, NoProp-CT/FM, the adjoint baseline and Tiny ImageNet.
 
 ## Results so far (MNIST, one-hot, epoch 20 of 100)
@@ -26,7 +26,7 @@ The NoProp − backprop difference, paired by seed index at epoch 20, is −0.06
 |---|---|---|
 | NoProp-DT trains this architecture to backprop-level MNIST accuracy (Table 1: 99.47 vs 99.46). | **Consistent at reduced budget (20 of 100 epochs)**; not yet reproduced | At epoch 20, NoProp-DT reaches 99.27 ± 0.05 and backprop 99.33 ± 0.07, a gap of about 0.06 points. Both are still about 0.15–0.2 below the paper's 100-epoch numbers and both are still rising. With 3 seeds, a difference of ≤ 0.1 point cannot be resolved. |
 | NoProp-DT fits the training set less than backprop (paper: 99.92 vs 100.0 on MNIST; much larger gap on CIFAR). | **Same direction on MNIST at reduced budget** | Train accuracy at epoch 20 is 99.56 for NoProp-DT vs 99.78 for backprop. |
-| CIFAR-10 / CIFAR-100 parity (79.25 vs 79.92; 45.93 vs 45.85). | **Not run (budget)** | Only a few CIFAR-10 seed-0 epochs; see SUMMARY.md. This is not evidence for or against the claim. |
+| CIFAR-10 / CIFAR-100 parity (79.25 vs 79.92; 45.93 vs 45.85). | **Not run (budget + dataset-download timeout)** | No CIFAR epoch was trained (see Status). This is not evidence for or against the claim. |
 | Embedding variants (dim=20, prototype), NoProp-CT/FM, adjoint, Tiny ImageNet, memory (Table 3). | **Not run (budget / CPU-only)** | – |
 
 ## Finding: the literal backprop baseline fails with PyTorch's default initialisation
