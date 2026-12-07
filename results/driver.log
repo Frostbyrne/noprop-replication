@@ -1,2 +1,21 @@
 08:14:11 dispatched mnist-noprop-s0 -> run 47839431640 (resume None, target 100), active was 0
 08:14:19 dispatched mnist-backprop-s0 -> run 47839460650 (resume None, target 100), active was 1
+Traceback (most recent call last):
+  File "/home/frost/noprop-replication/scripts/driver.py", line 190, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/frost/noprop-replication/scripts/driver.py", line 163, in main
+    if refresh(state, plan):
+       ~~~~~~~^^^^^^^^^^^^^
+  File "/home/frost/noprop-replication/scripts/driver.py", line 111, in refresh
+    info = json.loads(gh("run", "view", str(rid), "-R", REPO, "--json", "status,conclusion"))
+                      ~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/frost/noprop-replication/scripts/driver.py", line 42, in gh
+    raise RuntimeError(f"gh {' '.join(args)}: {r.stderr.strip()}")
+RuntimeError: gh run view 47839431640 -R Frostbyrne/noprop-replication --json status,conclusion: failed to get run: HTTP 403: API rate limit exceeded for user ID 660819. If you reach out to GitHub Support for help, please include the request ID C1C4:1E4FD0:137AA90:3802DDC:6B16C3F4 and timestamp 2026-12-07 14:34:28 UTC. For more on scraping GitHub and how it may affect your rights, please review our Terms of Service (https://docs.github.com/en/site-policy/github-terms/github-terms-of-service) (https://api.github.com/repos/Frostbyrne/noprop-replication/actions/runs/47839431640?exclude_pull_requests=true)
+08:35:54 ERROR (will retry): gh run view 47839460650 -R Frostbyrne/noprop-replication --json status,conclusion: failed to get run: HTTP 403: API rate limit exceeded for user ID 660819. If you reach out to GitHub Support for help, please include the request ID 1B5C:AFBEF:13A56FA:386B2DA:6B16C44A and timestamp 2026-12-07 14:35:54
+08:35:55 rate limit: 0 left, sleeping 92s until reset
+08:42:29 shard FAILED mnist-backprop-s0 run 47839460650: failure (fails=1)
+08:42:30 shard FAILED mnist-noprop-s0 run 47839431640: failure (fails=1)
+08:42:40 dispatched mnist-noprop-s0 -> run 47845106257 (resume None, target 100), active was 0
+08:42:49 dispatched mnist-backprop-s0 -> run 47845136670 (resume None, target 100), active was 1

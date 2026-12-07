@@ -2,9 +2,15 @@
  "runs": {
   "mnist-backprop-s0": {
    "done": false,
-   "epochs_done": 0,
-   "inflight": 47839460650,
-   "last_good": null,
+   "epochs_done": 3,
+   "failed_runs": [
+    47845136670
+   ],
+   "fails": 0,
+   "inflight": null,
+   "last_good": 47839460650,
+   "note_first_shard": "conclusion=failure only from setup-python pip-cache post-step; training+artifacts OK, accepted manually",
+   "shards": 1,
    "target": 100
   },
   "mnist-backprop-s1": {
@@ -23,9 +29,15 @@
   },
   "mnist-noprop-s0": {
    "done": false,
-   "epochs_done": 0,
-   "inflight": 47839431640,
-   "last_good": null,
+   "epochs_done": 4,
+   "failed_runs": [
+    47845106257
+   ],
+   "fails": 0,
+   "inflight": null,
+   "last_good": 47839431640,
+   "note_first_shard": "conclusion=failure only from setup-python pip-cache post-step; training+artifacts OK, accepted manually",
+   "shards": 1,
    "target": 100
   },
   "mnist-noprop-s1": {

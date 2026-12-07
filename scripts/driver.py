@@ -69,9 +69,13 @@ def dispatch(key, epochs, resume):
     if resume:
         args += ["-f", f"resume_run_id={resume}"]
     gh(*args)
-    for _ in range(20):
-        time.sleep(6)
-        runs = json.loads(gh("run", "list", "-R", REPO, "-w", "train.yml", "-L", "20", "--json", "databaseId,displayTitle"))
+    for i in range(40):
+        time.sleep(6 if i < 10 else 60)
+        try:
+            runs = json.loads(gh("run", "list", "-R", REPO, "-w", "train.yml", "-L", "20", "--json", "databaseId,displayTitle"))
+        except Exception as e:
+            log("run lookup error (retrying):", str(e)[:200])
+            continue
         for r in runs:
             if f"[{tag}]" in r["displayTitle"]:
                 return r["databaseId"]
@@ -160,6 +164,35 @@ def main():
     save_state(state)
     deadline = dt.datetime.fromisoformat(a.deadline) if a.deadline else None
     while True:
+        try:
+            if step(a, state, plan, keys, deadline):
+                break
+        except Exception as e:  # API errors (rate limit is shared with other projects): back off, keep state
+            log("ERROR (will retry):", str(e)[:300])
+            wait_for_rate_limit()
+        if a.once:
+            break
+        time.sleep(a.poll)
+
+
+def wait_for_rate_limit():
+    """Sleep until the core API quota has headroom (the rate_limit endpoint itself is free)."""
+    while True:
+        try:
+            core = json.loads(gh("api", "rate_limit", "--jq", ".resources.core"))
+        except Exception:
+            time.sleep(300)
+            continue
+        if core["remaining"] > 200:
+            return
+        w = max(60, core["reset"] - time.time() + 30)
+        log(f"rate limit: {core['remaining']} left, sleeping {w:.0f}s until reset")
+        time.sleep(w)
+
+
+def step(a, state, plan, keys, deadline):
+    """One poll cycle. Returns True when the driver should exit."""
+    if True:
         if refresh(state, plan):
             save_state(state)
         inflight = [k for k, r in state["runs"].items() if r.get("inflight")]
@@ -178,12 +211,10 @@ def main():
                 save_state(state)
                 log(f"dispatched {k} -> run {rid} (resume {rs.get('last_good')}, target {rs['target']}), active was {n}")
                 n += 1
-        if a.once:
-            break
         if not inflight and not any(state["runs"][k].get("inflight") for k in keys) and (past or not todo):
             log("nothing in flight and nothing to dispatch; exiting")
-            break
-        time.sleep(a.poll)
+            return True
+        return False
 
 
 if __name__ == "__main__":
