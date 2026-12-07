@@ -87,7 +87,51 @@
     10,
     0
    ]
+  },
+  {
+   "start_utc": "2026-12-07T21:30:20+00:00",
+   "github_run_id": "47923445404",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "nproc": 4,
+   "torch_threads": 2,
+   "torch": "2.15.0+cpu",
+   "python": "3.12.16",
+   "from": [
+    12,
+    10,
+    0
+   ],
+   "data_sha256": "55c41ac0f5a8c45648c69c8349247c8db8573ea50fafdc37b5123844f825fae0",
+   "end_utc": "2026-12-07T21:51:19+00:00",
+   "seconds": 1260.0,
+   "to": [
+    17,
+    0,
+    186
+   ]
+  },
+  {
+   "start_utc": "2026-12-07T22:54:41+00:00",
+   "github_run_id": "47938899361",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "nproc": 4,
+   "torch_threads": 2,
+   "torch": "2.15.0+cpu",
+   "python": "3.12.16",
+   "from": [
+    17,
+    0,
+    186
+   ],
+   "data_sha256": "55c41ac0f5a8c45648c69c8349247c8db8573ea50fafdc37b5123844f825fae0",
+   "end_utc": "2026-12-07T23:15:47+00:00",
+   "seconds": 1268.1,
+   "to": [
+    20,
+    0,
+    0
+   ]
   }
  ],
- "total_shard_seconds": 4875.1
+ "total_shard_seconds": 7403.2
 }

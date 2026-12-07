@@ -69,3 +69,39 @@ RuntimeError: gh run view 47839431640 -R Frostbyrne/noprop-replication --json st
 14:20:51 dispatched mnist-noprop-s1 -> run 47910288934 (resume 47890767834, target 20), active was 1
 14:43:55 shard ok mnist-backprop-s2 run 47910259611: epochs 11/20 phase 0 batch 452 rate 10.829 block-steps/s
 14:43:58 shard ok mnist-noprop-s1 run 47910288934: epochs 12/20 phase 10 batch 0 rate 11.236 block-steps/s
+14:44:08 dispatched mnist-noprop-s2 -> run 47914782395 (resume 47895758482, target 20), active was 0
+14:44:17 dispatched mnist-backprop-s0 -> run 47914811765 (resume 47885729748, target 20), active was 1
+15:07:22 shard ok mnist-backprop-s0 run 47914811765: epochs 14/20 phase 0 batch 353 rate 14.748 block-steps/s
+15:07:25 shard ok mnist-noprop-s2 run 47914782395: epochs 12/20 phase 8 batch 248 rate 10.977 block-steps/s
+15:07:34 dispatched mnist-backprop-s2 -> run 47919245337 (resume 47910259611, target 20), active was 0
+15:07:43 dispatched mnist-noprop-s0 -> run 47919275912 (resume 47905615994, target 20), active was 1
+15:29:16 shard ok mnist-backprop-s2 run 47919245337: epochs 16/20 phase 1 batch 0 rate 24.096 block-steps/s
+15:29:26 dispatched mnist-noprop-s1 -> run 47923445404 (resume 47910288934, target 20), active was 1
+15:30:59 shard ok mnist-noprop-s0 run 47919275912: epochs 15/20 phase 3 batch 80 rate 14.695 block-steps/s
+15:31:10 dispatched mnist-noprop-s2 -> run 47923778273 (resume 47914782395, target 20), active was 1
+15:49:43 shard ok mnist-noprop-s2 run 47923778273: epochs 14/20 phase 10 batch 0 rate 11.075 block-steps/s
+15:49:54 dispatched mnist-backprop-s0 -> run 47927270028 (resume 47914811765, target 20), active was 1
+15:52:59 shard ok mnist-noprop-s1 run 47923445404: epochs 17/20 phase 0 batch 186 rate 19.495 block-steps/s
+15:53:10 dispatched mnist-backprop-s1 -> run 47927879065 (resume 47905646639, target 20), active was 1
+16:13:07 shard ok mnist-backprop-s0 run 47927270028: epochs 16/20 phase 0 batch 392 rate 11.06 block-steps/s
+16:13:18 dispatched mnist-noprop-s2 -> run 47931641347 (resume 47923778273, target 20), active was 1
+16:16:24 shard ok mnist-backprop-s1 run 47927879065: epochs 17/20 phase 0 batch 160 rate 15.129 block-steps/s
+16:16:35 dispatched mnist-noprop-s0 -> run 47932263257 (resume 47919275912, target 20), active was 1
+16:35:07 shard ok mnist-noprop-s2 run 47931641347: epochs 17/20 phase 9 batch 126 rate 15.027 block-steps/s
+16:35:17 dispatched mnist-backprop-s0 -> run 47935625437 (resume 47927270028, target 20), active was 1
+16:38:23 shard ok mnist-noprop-s0 run 47932263257: epochs 18/20 phase 10 batch 0 rate 14.851 block-steps/s
+16:38:33 dispatched mnist-backprop-s2 -> run 47936207252 (resume 47919245337, target 20), active was 1
+16:53:58 shard ok mnist-backprop-s0 run 47935625437: epochs 19/20 phase 1 batch 0 rate 15.264 block-steps/s
+16:54:08 dispatched mnist-noprop-s1 -> run 47938899361 (resume 47923445404, target 20), active was 1
+16:57:13 shard ok mnist-backprop-s2 run 47936207252: epochs 20/20 phase 0 batch 0 rate 18.649 block-steps/s
+16:57:24 dispatched mnist-backprop-s1 -> run 47939454836 (resume 47927879065, target 20), active was 1
+17:12:50 shard ok mnist-backprop-s1 run 47939454836: epochs 20/20 phase 0 batch 0 rate 21.17 block-steps/s
+17:13:00 dispatched mnist-noprop-s2 -> run 47942103412 (resume 47931641347, target 20), active was 1
+17:16:06 shard ok mnist-noprop-s1 run 47938899361: epochs 20/20 phase 0 batch 0 rate 14.956 block-steps/s
+17:16:16 dispatched mnist-noprop-s0 -> run 47942669152 (resume 47932263257, target 20), active was 1
+17:25:31 shard ok mnist-noprop-s0 run 47942669152: epochs 20/20 phase 0 batch 0 rate 23.966 block-steps/s
+17:25:42 dispatched mnist-backprop-s0 -> run 47944240617 (resume 47935625437, target 20), active was 1
+17:30:20 shard ok mnist-backprop-s0 run 47944240617: epochs 20/20 phase 0 batch 0 rate 0.0 block-steps/s
+17:30:30 dispatched cifar10-noprop-s0 -> run 47945000245 (resume None, target 20), active was 1
+17:32:03 shard ok mnist-noprop-s2 run 47942103412: epochs 20/20 phase 0 batch 0 rate 14.654 block-steps/s
+17:32:14 dispatched cifar10-backprop-s0 -> run 47945283797 (resume None, target 20), active was 1

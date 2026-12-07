@@ -79,7 +79,9 @@ def main():
                            f"{last['epoch'] if last else '–'} | {float(last['test_acc_mean5']):.2f} | {last['test_acc_runs']} | "
                            f"{float(last['train_acc']):.2f} | {float(best['test_acc']):.2f} ({best['epoch']}) | {hrs:.2f} |"
                            if last else f"| {key} | {rows[-1]['epoch']} | – | – | – | – | {float(best['test_acc']):.2f} ({best['epoch']}) | {hrs:.2f} |")
-    out.append("")
+    out += ["", "`mnist-backprop-defaultinit-s*` = the backprop baseline with PyTorch's default p̂_out init. It fell into a "
+            "dead-class state (2–3 classes at ≈0% test accuracy; DEVIATIONS.md D6). These runs were stopped early and are "
+            "**excluded from every comparison**. They are listed only as evidence.", ""]
 
     # ---------------- matched comparison ----------------
     out += ["## NoProp-DT vs backprop at matched epoch E*", "",
@@ -120,9 +122,14 @@ def main():
                          + " ".join(f"{x:+.2f}" for x in d) + " |")
         elif len(d) == 1:
             diffs.append(f"| {ds} / {variant} | {E} | 1 | {d[0]:+.2f} | – | {d[0]:+.2f} |")
-    out += ["", "## Paired difference NoProp-DT − backprop (test, per seed, at E*)", "",
+    out += ["", "## Paired difference NoProp-DT − backprop (test, paired by seed index, at E*)", "",
             "| dataset / variant | E* | n | mean diff | 95% t-interval | per-seed diffs |", "|---|---|---|---|---|---|"]
     out += diffs + ["", "Paper (Table 1, one-hot, full budget): NoProp − BP = MNIST +0.01, CIFAR-10 −0.67, CIFAR-100 +0.08.", ""]
+    missing = [k for k, r in PLAN.items() if read(r["result_dir"]) is None]
+    if missing:
+        out += ["## Not run (budget)", "",
+                "These planned runs have no results. They were **not run** because of the compute budget; "
+                "this is not a failure to reproduce:", "", ", ".join(f"`{k}`" for k in missing), ""]
     open(os.path.join(ROOT, "results", "SUMMARY.md"), "w").write("\n".join(out) + "\n")
     print("\n".join(out))
 
