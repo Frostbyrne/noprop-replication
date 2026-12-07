@@ -69,8 +69,8 @@ def dispatch(key, epochs, resume):
     if resume:
         args += ["-f", f"resume_run_id={resume}"]
     gh(*args)
-    for i in range(40):
-        time.sleep(6 if i < 10 else 60)
+    for i in range(16):  # ~6 min; a dispatch that never shows its tag (e.g. startup_failure during an
+        time.sleep(6 if i < 10 else 60)  # Actions outage) raises; a later re-dispatch supersedes it (concurrency group)
         try:
             runs = json.loads(gh("run", "list", "-R", REPO, "-w", "train.yml", "-L", "20", "--json", "databaseId,displayTitle"))
         except Exception as e:
