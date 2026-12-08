@@ -1,0 +1,86 @@
+name: dataset
+run-name: dataset ${{ inputs.dataset }}
+# Fetch a dataset once and store it in the Actions cache under the key that
+# train.yml restores (data-<dataset>-v1, path "data"). Training shards never
+# download: they fail fast on a cache miss. The canonical torchvision source
+# (cs.toronto.edu) is used; it throttles each connection to ~0.2 MB/s, so the
+# tarball is fetched with 16 parallel range requests (aria2c) and checked
+# against torchvision's md5 before torchvision extracts it.
+on:
+  workflow_dispatch:
+    inputs:
+      dataset:
+        description: "cifar10 | cifar100 | mnist"
+        required: true
+        default: cifar10
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dataset-${{ inputs.dataset }}
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Look up cache
+        id: hit
+        uses: actions/cache/restore@v4
+        with:
+          path: data
+          key: data-${{ inputs.dataset }}-v1
+          lookup-only: true
+      - uses: actions/setup-python@v5
+        if: steps.hit.outputs.cache-hit != 'true'
+        with:
+          python-version: "3.12"
+      - name: Install pinned CPU torch
+        if: steps.hit.outputs.cache-hit != 'true'
+        run: pip install --no-cache-dir -r requirements-ci.txt
+      - name: Download (parallel ranges) and verify md5
+        if: steps.hit.outputs.cache-hit != 'true' && inputs.dataset != 'mnist'
+        timeout-minutes: 12
+        env:
+          DS: ${{ inputs.dataset }}
+        run: |
+          set -euo pipefail
+          read -r url fname md5 < <(python3 - <<'PY'
+          import os, torchvision.datasets as d
+          c = {"cifar10": d.CIFAR10, "cifar100": d.CIFAR100}[os.environ["DS"]]
+          print(c.url, c.filename, c.tgz_md5)
+          PY
+          )
+          url=${url/www.cs.toronto.edu\/~kriz/cave.cs.toronto.edu\/kriz}
+          echo "url=$url file=$fname md5=$md5"
+          command -v aria2c || (sudo apt-get update -q && sudo apt-get install -y -q aria2)
+          mkdir -p data
+          for i in 1 2 3; do
+            aria2c -x16 -s16 -k1M --max-tries=10 --retry-wait=5 --summary-interval=30 -d data -o "$fname" "$url" && break
+            echo "aria2c attempt $i failed; retrying (resumes)"
+          done
+          echo "$md5  data/$fname" | md5sum -c -
+      - name: Extract with torchvision and record tensor hash
+        if: steps.hit.outputs.cache-hit != 'true'
+        env:
+          DS: ${{ inputs.dataset }}
+          PYTHONPATH: src
+        run: |
+          python3 -c "
+          import os
+          from noprop import data as D
+          (xtr, ytr), (xte, yte), info = D.load(os.environ['DS'], 'data')
+          print(info)
+          print('first train labels', ytr[:10].tolist(), 'first test labels', yte[:10].tolist())
+          "
+          rm -f data/*.tar.gz data/*/raw/*.gz
+          du -sh data; find data -maxdepth 2 | head -30
+      - name: Save cache
+        if: steps.hit.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: data
+          key: data-${{ inputs.dataset }}-v1

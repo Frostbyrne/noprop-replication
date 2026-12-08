@@ -62,11 +62,12 @@ jobs:
           print("epochs=" + (os.environ["EPOCHS"] or str(r["paper_epochs"])))
           print("dataset=" + r["args"].split("--dataset ")[1].split()[0])
           PY
-      - name: Cache dataset
-        uses: actions/cache@v4
+      - name: Restore dataset (filled once by dataset.yml; shards never download)
+        uses: actions/cache/restore@v4
         with:
           path: data
           key: data-${{ steps.cfg.outputs.dataset }}-v1
+          fail-on-cache-miss: true
       - name: Fetch previous shard checkpoint
         if: inputs.resume_run_id != ''
         uses: actions/download-artifact@v4
