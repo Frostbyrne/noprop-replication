@@ -127,9 +127,11 @@ def main():
     out += diffs + ["", "Paper (Table 1, one-hot, full budget): NoProp − BP = MNIST +0.01, CIFAR-10 −0.67, CIFAR-100 +0.08.", ""]
     missing = [k for k, r in PLAN.items() if read(r["result_dir"]) is None]
     if missing:
-        out += ["## Not run (budget)", "",
-                "These planned runs have no results. They were **not run** because of the compute budget; "
-                "this is not a failure to reproduce:", "", ", ".join(f"`{k}`" for k in missing), ""]
+        out += ["## Not run", "",
+                "These planned runs have no results (zero epochs trained). This is not a failure to reproduce. "
+                "`cifar10-noprop-s0` and `cifar10-backprop-s0` were started, but both first shards timed out "
+                "while downloading CIFAR-10 on the runner; all others were not started (compute budget):", "",
+                ", ".join(f"`{k}`" for k in missing), ""]
     open(os.path.join(ROOT, "results", "SUMMARY.md"), "w").write("\n".join(out) + "\n")
     print("\n".join(out))
 

@@ -13,9 +13,9 @@ Test accuracy = mean of 5 stochastic inference runs per seed; ± = SD across 3 s
 | Claim (paper) | Verdict | Evidence |
 |---|---|---|
 | Table 5: one discrete-time block has 0.92M / 1.22M / 1.25M parameters (MNIST / CIFAR-10 / CIFAR-100). | **Reproduced** | Our Fig. 5 block: 919,946 / 1,215,434 / 1,250,084 (1,229,604 with dim=20). Requires unpadded convs; Table 5 counts one block. Unit-tested. |
-| Table 1, MNIST: NoProp-DT matches backprop (99.47 ± 0.05 vs 99.46 ± 0.06, 100 epochs). | **Partially** (consistent at 20/100 epochs) | Epoch 20: 99.27 ± 0.05 vs 99.33 ± 0.07; paired diff −0.06, 95% CI [−0.33, +0.21], n = 3. Both still rising, ~0.15–0.2 below the paper. |
-| Table 1: NoProp-DT has lower train accuracy than backprop (MNIST 99.92 vs 100; CIFAR-10 95.0 vs 99.98; CIFAR-100 85.0 vs 98.6). | **Partially** (MNIST direction only) | MNIST epoch 20: 99.56 vs 99.78. CIFAR not tested. |
-| Eq. 17–19 backprop baseline reaches 99.46% on MNIST. | **Partially** (needs an unstated init) | Default PyTorch init of p̂_out: 3/3 seeds stall at 70.7 / 79.2 / 69.6%. With p̂_out = W_embed: 99.27–99.40% at epoch 20. See below. |
+| Table 1, MNIST: NoProp-DT matches backprop (99.47 ± 0.05 vs 99.46 ± 0.06, 100 epochs). | **Consistent at reduced budget** (20/100 epochs; not a reproduction) | Epoch 20: 99.27 ± 0.05 vs 99.33 ± 0.07; paired diff −0.06, 95% CI [−0.33, +0.21], n = 3. Our values are 0.20 (NoProp-DT) and 0.13 (backprop) below the paper's 100-epoch values. NoProp-DT test accuracy was still rising (99.22 → 99.27 from epoch 15 to 20); backprop was flat (99.34 → 99.33). |
+| Table 1 pattern (our reading; the paper does not discuss it): NoProp-DT has lower train accuracy than backprop (MNIST 99.92 vs 100; CIFAR-10 95.0 vs 99.98; CIFAR-100 85.0 vs 98.6). | **Consistent at reduced budget** (MNIST direction only) | MNIST epoch 20: 99.56 ± 0.05 vs 99.78 ± 0.02. CIFAR, where the gap is large, not tested. |
+| Eq. 17–19 backprop baseline reaches 99.46% on MNIST. | **Partially** (needs an unstated init; 20/100 epochs) | Default PyTorch init of p̂_out: 3/3 seeds stuck at 70.7 / 79.2 / 69.6% after 6 / 4 / 3 epochs. With p̂_out = W_embed: 99.27–99.40% at epoch 20, not yet at 99.46. See below. |
 | Table 1, CIFAR-10 (79.25 vs 79.92) | **Not tested** | Dataset-download timeout on the runner; zero epochs trained. |
 | Table 1, CIFAR-100 (45.93 vs 45.85) | **Not tested** | Not run (budget). |
 | dim=20 / prototype embeddings; Fig. 7 ablation | **Not tested** | Not run (budget). |
@@ -39,13 +39,13 @@ The NoProp − backprop difference, paired by seed index at epoch 20, is −0.06
 
 The paper's baseline (Eq. 17–19) feeds each block's **softmax** output, mixed by z_t = (1−α_t) z_{t−1} + α_t û_t, into a linear output layer p̂_out and trains end to end with cross-entropy. The paper does not state an initialisation.
 
-With PyTorch's default `nn.Linear` init for p̂_out, all three of our MNIST seeds stalled at **70.7 / 79.2 / 69.6 %** test accuracy after 3–6 epochs (`results/mnist/backprop-defaultinit/`):
-- 2–3 digit classes sat at ≈0% accuracy and the other classes at ≈99%.
-- **Mechanism.** The block softmaxes saturate on simplex vertices. A random p̂_out maps only 3–5 of the 10 vertices to distinct classes at init (10 seeds checked). A class whose images land on an already-claimed vertex receives almost no gradient through the saturated softmax.
+With PyTorch's default `nn.Linear` init for p̂_out, all three of our MNIST seeds were stuck at **70.7 / 79.2 / 69.6 %** test accuracy when stopped after 6 / 4 / 3 epochs (`results/mnist/backprop-defaultinit/`). For comparison, the W_embed-init runs were at 93.9–98.3% after one epoch.
+- Seed 0, the only one with per-class logging (added after seeds 1–2 were stopped): 3 digit classes (5, 8, 9) at ≤ 2.3% test accuracy at epochs 4–6, the other 7 at ≥ 97.6%. Seeds 1 and 2 have no per-class log; their accuracies (79.2, 69.6) are consistent with 2 and 3 dead classes, but this is inferred, not measured.
+- **Mechanism.** The block softmaxes saturate on simplex vertices. A random p̂_out maps only 3–5 of the 10 vertices to distinct classes at init (10 seeds checked; `scripts/check_init_vertices.py`). A class whose images land on an already-claimed vertex receives almost no gradient through the saturated softmax.
 
 Initialising p̂_out to W_Embed (the identity for one-hot labels, bias 0) removes the problem:
 - 93.9–98.3% test accuracy after the first epoch, with no class below 73%; 99.27–99.40% at epoch 20.
-- On synthetic data, 99–100% within 50 steps, versus 55% after 200 steps with the default init.
+- On the built-in synthetic dataset (review rerun, seed 0, T = 10, batch 128; `python -m noprop.train --dataset synthetic --method backprop --out_init {embed|default} --epochs 13|50`): identity init 99.2% test after 40 steps and 100% after 44; default init 9.8% for the first 16 steps and 64.5% after 200 steps. (An earlier, uncommitted check had reported 55% at 200 steps for the default init.)
 
 All backprop numbers above use this init (`--out_init embed`). The default-init runs are kept as evidence and excluded from comparisons ([`DEVIATIONS.md`](DEVIATIONS.md) D6). NoProp-DT keeps the default init: its output layer is trained directly on z_T ≈ u_y and does not suffer from this.
 

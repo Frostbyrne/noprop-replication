@@ -7,7 +7,7 @@ Published in PMLR 330 (CoLLAs 2025), pp. 525–544: <https://proceedings.mlr.pre
 Sources were fetched 2026-12-07: the abs pages, PDFs and HTML for v1 and v2. PDF sha256 prefixes: v1 `3561c3691ae09d3c`, v2 `993ff39c417d8958`.
 Sections, tables and equations below are numbered as in **v2** unless stated otherwise. Text in "quotes" is verbatim from the paper.
 
-Status of this document: this is a plan only. **No experiment has been run yet**, and no number below is ours unless it is explicitly marked as a local timing measurement.
+Status of this document: this is the pre-experiment plan, written before any run (commit d408052) and kept unchanged as a record of what was planned. When it was written **no experiment had been run**, and no number below is ours unless it is explicitly marked as a local timing measurement. Results are in `README.md`, `results/SUMMARY.md` and the report; departures from this plan are in `DEVIATIONS.md`.
 
 ---
 
