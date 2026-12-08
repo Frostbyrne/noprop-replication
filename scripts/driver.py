@@ -8,7 +8,7 @@ metrics artifact is copied into the run's result_dir; its run id becomes the
 resume point for the next shard. Superseded checkpoint artifacts (two shards
 back) are deleted to save storage.
 
-Usage: python scripts/driver.py [--keys k1,k2] [--max-priority 1] [--deadline ISO] [--poll 240] [--once]
+Usage: python scripts/driver.py [--keys k1,k2] [--max-priority 1] [--targets cifar10-=40] [--deadline ISO] [--poll 240] [--once]
 Selection: lowest priority first; within a priority, the run with the fewest
 completed epochs first (so seeds/methods advance in lockstep).
 """
@@ -148,6 +148,7 @@ def main():
     ap.add_argument("--keys", default="", help="restrict to these run keys")
     ap.add_argument("--max-priority", type=int, default=99)
     ap.add_argument("--epochs", type=int, default=0, help="override target epochs (else paper_epochs)")
+    ap.add_argument("--targets", default="", help="per-key-prefix targets, e.g. cifar10-=40,mnist-=100 (first match wins)")
     ap.add_argument("--deadline", default="", help="ISO local time; no new dispatches after it")
     ap.add_argument("--poll", type=int, default=240)
     ap.add_argument("--once", action="store_true")
@@ -158,6 +159,11 @@ def main():
     for k in keys:
         rs = state["runs"].setdefault(k, {"epochs_done": 0, "done": False, "inflight": None, "last_good": None})
         tgt = a.epochs or plan["runs"][k]["paper_epochs"]
+        for item in filter(None, a.targets.split(",")):
+            pre, ep = item.split("=")
+            if k.startswith(pre):
+                tgt = int(ep)
+                break
         if rs.get("target") != tgt:
             rs["target"] = tgt
             rs["done"] = rs["epochs_done"] >= tgt
@@ -201,7 +207,8 @@ def step(a, state, plan, keys, deadline):
                 and state["runs"][k].get("fails", 0) < MAX_FAILS]
         todo.sort(key=lambda k: (plan["runs"][k]["priority"], state["runs"][k]["epochs_done"],
                                  state["runs"][k].get("shards", 0), keys.index(k)))
-        if not past and todo:
+        paused = os.path.exists(os.path.join(ROOT, ".driver_pause"))  # touch to free a slot (e.g. before a push triggers Pages)
+        if not past and todo and not paused:
             n = active_count()
             while n < MAX_ACTIVE and todo:
                 k = todo.pop(0)
@@ -211,7 +218,7 @@ def step(a, state, plan, keys, deadline):
                 save_state(state)
                 log(f"dispatched {k} -> run {rid} (resume {rs.get('last_good')}, target {rs['target']}), active was {n}")
                 n += 1
-        if not inflight and not any(state["runs"][k].get("inflight") for k in keys) and (past or not todo):
+        if not paused and not inflight and not any(state["runs"][k].get("inflight") for k in keys) and (past or not todo):
             log("nothing in flight and nothing to dispatch; exiting")
             return True
         return False

@@ -5,3 +5,4 @@ data/
 results/driver_state.json.tmp
 out/
 .pytest_cache/
+.driver_pause

@@ -7,10 +7,10 @@
     47945283797,
     47949401353
    ],
-   "fails": 1,
+   "fails": 0,
    "inflight": null,
    "last_good": null,
-   "note": "2026-12-07: first shard hit the 25-min step timeout while torchvision downloaded CIFAR-10 from cs.toronto.edu (~91% after 25 min); retry cancelled manually; no training happened. Needs a cached/mirrored dataset fetch.",
+   "note": "2026-12-07: first shard hit the 25-min step timeout while torchvision downloaded CIFAR-10 from cs.toronto.edu (~91% after 25 min); retry cancelled manually; no training happened. Needs a cached/mirrored dataset fetch. 2026-12-08: restarted fresh after dataset caching.",
    "target": 20
   },
   "cifar10-noprop-s0": {
@@ -20,10 +20,10 @@
     47945000245,
     47949155756
    ],
-   "fails": 1,
-   "inflight": null,
+   "fails": 0,
+   "inflight": 47952739761,
    "last_good": null,
-   "note": "2026-12-07: first shard hit the 25-min step timeout while torchvision downloaded CIFAR-10 from cs.toronto.edu (~91% after 25 min); retry cancelled manually; no training happened. Needs a cached/mirrored dataset fetch.",
+   "note": "2026-12-07: first shard hit the 25-min step timeout while torchvision downloaded CIFAR-10 from cs.toronto.edu (~91% after 25 min); retry cancelled manually; no training happened. Needs a cached/mirrored dataset fetch. 2026-12-08: dataset now restored from the Actions cache (dataset.yml); run restarted fresh with a 1-epoch verification shard 47952739761 (cache restore OK; trained the 10 phases of epoch 1, checkpointed before the end-of-epoch eval because the first full-eval time estimate is conservative).",
    "target": 20
   },
   "mnist-backprop-defaultinit-s0": {
