@@ -11,7 +11,21 @@
    "inflight": null,
    "last_good": null,
    "note": "2026-12-07: first shard hit the 25-min step timeout while torchvision downloaded CIFAR-10 from cs.toronto.edu (~91% after 25 min); retry cancelled manually; no training happened. Needs a cached/mirrored dataset fetch. 2026-12-08: restarted fresh after dataset caching.",
-   "target": 20
+   "target": 40
+  },
+  "cifar10-backprop-s1": {
+   "done": false,
+   "epochs_done": 0,
+   "inflight": null,
+   "last_good": null,
+   "target": 40
+  },
+  "cifar10-backprop-s2": {
+   "done": false,
+   "epochs_done": 0,
+   "inflight": null,
+   "last_good": null,
+   "target": 40
   },
   "cifar10-noprop-s0": {
    "done": false,
@@ -21,10 +35,27 @@
     47949155756
    ],
    "fails": 0,
-   "inflight": 47952739761,
-   "last_good": null,
+   "inflight": null,
+   "last_good": 47952739761,
+   "last_rate": 7.155,
    "note": "2026-12-07: first shard hit the 25-min step timeout while torchvision downloaded CIFAR-10 from cs.toronto.edu (~91% after 25 min); retry cancelled manually; no training happened. Needs a cached/mirrored dataset fetch. 2026-12-08: dataset now restored from the Actions cache (dataset.yml); run restarted fresh with a 1-epoch verification shard 47952739761 (cache restore OK; trained the 10 phases of epoch 1, checkpointed before the end-of-epoch eval because the first full-eval time estimate is conservative).",
-   "target": 20
+   "prev_good": null,
+   "shards": 1,
+   "target": 40
+  },
+  "cifar10-noprop-s1": {
+   "done": false,
+   "epochs_done": 0,
+   "inflight": null,
+   "last_good": null,
+   "target": 40
+  },
+  "cifar10-noprop-s2": {
+   "done": false,
+   "epochs_done": 0,
+   "inflight": null,
+   "last_good": null,
+   "target": 40
   },
   "mnist-backprop-defaultinit-s0": {
    "done": true,
@@ -67,74 +98,74 @@
    "target": 25
   },
   "mnist-backprop-s0": {
-   "done": true,
-   "epochs_done": 20,
+   "done": false,
+   "epochs_done": 41,
    "fails": 0,
-   "inflight": null,
-   "last_good": 47944240617,
-   "last_rate": 0.0,
-   "prev_good": 47935625437,
-   "shards": 7,
-   "target": 20
+   "inflight": 48021456272,
+   "last_good": 48017400772,
+   "last_rate": 10.954,
+   "prev_good": 48007687111,
+   "shards": 14,
+   "target": 100
   },
   "mnist-backprop-s1": {
-   "done": true,
-   "epochs_done": 20,
+   "done": false,
+   "epochs_done": 42,
    "fails": 0,
    "inflight": null,
-   "last_good": 47939454836,
-   "last_rate": 21.17,
-   "prev_good": 47927879065,
-   "shards": 6,
-   "target": 20
+   "last_good": 48013585467,
+   "last_rate": 14.518,
+   "prev_good": 48003407029,
+   "shards": 13,
+   "target": 100
   },
   "mnist-backprop-s2": {
-   "done": true,
-   "epochs_done": 20,
+   "done": false,
+   "epochs_done": 40,
    "fails": 0,
-   "inflight": null,
-   "last_good": 47936207252,
-   "last_rate": 18.649,
-   "prev_good": 47919245337,
-   "shards": 6,
-   "target": 20
+   "inflight": 48019009222,
+   "last_good": 48006254370,
+   "last_rate": 22.77,
+   "prev_good": 47993184395,
+   "shards": 12,
+   "target": 100
   },
   "mnist-noprop-s0": {
-   "done": true,
-   "epochs_done": 20,
+   "done": false,
+   "epochs_done": 43,
    "failed_runs": [
     47845106257
    ],
    "fails": 0,
    "inflight": null,
-   "last_good": 47942669152,
-   "last_rate": 23.966,
+   "last_good": 48011357953,
+   "last_rate": 19.473,
    "note_first_shard": "conclusion=failure only from setup-python pip-cache post-step; training+artifacts OK, accepted manually",
-   "prev_good": 47932263257,
-   "shards": 7,
-   "target": 20
+   "prev_good": 48001293556,
+   "shards": 13,
+   "target": 100
   },
   "mnist-noprop-s1": {
-   "done": true,
-   "epochs_done": 20,
+   "done": false,
+   "epochs_done": 42,
    "fails": 0,
    "inflight": null,
-   "last_good": 47938899361,
-   "last_rate": 14.956,
-   "prev_good": 47923445404,
-   "shards": 6,
-   "target": 20
+   "last_good": 48009882736,
+   "last_rate": 23.35,
+   "prev_good": 47994512143,
+   "shards": 12,
+   "target": 100
   },
   "mnist-noprop-s2": {
-   "done": true,
-   "epochs_done": 20,
+   "done": false,
+   "epochs_done": 42,
    "fails": 0,
    "inflight": null,
-   "last_good": 47942103412,
-   "last_rate": 14.654,
-   "prev_good": 47931641347,
-   "shards": 7,
-   "target": 20
+   "last_good": 48015065622,
+   "last_rate": 14.681,
+   "prev_good": 48004813623,
+   "shards": 13,
+   "target": 100
   }
  }
 }

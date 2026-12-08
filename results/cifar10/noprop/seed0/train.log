@@ -1,0 +1,21 @@
+FRESH {'dataset': 'cifar10', 'method': 'noprop', 'seed': 0, 'T': 10, 'eta': 0.1, 'lr': 0.001, 'wd': 0.001, 'batch': 128, 'embed': 'onehot', 'embed_dim': 20, 'clip_max': 0.999, 'bp_alpha_init': 0.5, 'n_train_subset': 0, 'full_eval_every': 5, 'eval_runs': 5, 'out_init': 'default'}
+  epoch 1 phase 1/10 batch 200/391 7.79 batch/s elapsed 31s
+  epoch 1 phase 2/10 batch 9/391 7.85 batch/s elapsed 56s
+  epoch 1 phase 2/10 batch 209/391 7.83 batch/s elapsed 82s
+  epoch 1 phase 3/10 batch 18/391 7.83 batch/s elapsed 107s
+  epoch 1 phase 3/10 batch 218/391 7.78 batch/s elapsed 134s
+  epoch 1 phase 4/10 batch 27/391 7.73 batch/s elapsed 161s
+  epoch 1 phase 4/10 batch 227/391 7.59 batch/s elapsed 190s
+  epoch 1 phase 5/10 batch 36/391 7.46 batch/s elapsed 220s
+  epoch 1 phase 5/10 batch 236/391 7.38 batch/s elapsed 249s
+  epoch 1 phase 6/10 batch 45/391 7.30 batch/s elapsed 279s
+  epoch 1 phase 6/10 batch 245/391 7.25 batch/s elapsed 309s
+  epoch 1 phase 7/10 batch 54/391 7.21 batch/s elapsed 338s
+  epoch 1 phase 7/10 batch 254/391 7.21 batch/s elapsed 366s
+  epoch 1 phase 8/10 batch 63/391 7.18 batch/s elapsed 395s
+  epoch 1 phase 8/10 batch 263/391 7.16 batch/s elapsed 424s
+  epoch 1 phase 9/10 batch 72/391 7.13 batch/s elapsed 454s
+  epoch 1 phase 9/10 batch 272/391 7.10 batch/s elapsed 484s
+  epoch 1 phase 10/10 batch 81/391 7.10 batch/s elapsed 513s
+  epoch 1 phase 10/10 batch 281/391 7.14 batch/s elapsed 538s
+CHECKPOINTED at epoch=0 phase=10 batch=0

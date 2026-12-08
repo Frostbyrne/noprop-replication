@@ -110,3 +110,82 @@ RuntimeError: gh run view 47839431640 -R Frostbyrne/noprop-replication --json st
 17:58:16 shard FAILED cifar10-backprop-s0 run 47945283797: failure (fails=1)
 17:58:26 dispatched cifar10-backprop-s0 -> run 47949401353 (resume None, target 20), active was 1
 17:59:15 driver stopped manually; CIFAR-10 s0 retries cancelled (dataset download > 25 min on runner); end of this round
+18:31:04 shard ok cifar10-noprop-s0 run 47952739761: epochs 0/40 phase 10 batch 0 rate 7.155 block-steps/s
+18:31:15 dispatched mnist-noprop-s1 -> run 47954441374 (resume 47938899361, target 100), active was 1
+18:36:25 dispatched mnist-backprop-s1 -> run 47955227939 (resume 47939454836, target 100), active was 1
+18:56:37 shard ok mnist-noprop-s1 run 47954441374: epochs 22/100 phase 8 batch 107 rate 11.073 block-steps/s
+18:56:48 dispatched mnist-backprop-s2 -> run 47958275069 (resume 47936207252, target 100), active was 1
+19:01:51 shard ok mnist-backprop-s1 run 47955227939: epochs 22/100 phase 0 batch 430 rate 11.351 block-steps/s
+19:02:02 dispatched mnist-noprop-s0 -> run 47959028159 (resume 47942669152, target 100), active was 1
+19:22:13 shard ok mnist-backprop-s2 run 47958275069: epochs 22/100 phase 0 batch 387 rate 11.07 block-steps/s
+19:22:24 dispatched mnist-backprop-s0 -> run 47961972086 (resume 47944240617, target 100), active was 1
+19:27:27 shard ok mnist-noprop-s0 run 47959028159: epochs 23/100 phase 8 batch 66 rate 15.158 block-steps/s
+19:27:38 dispatched mnist-noprop-s2 -> run 47962713399 (resume 47942103412, target 100), active was 1
+19:47:49 shard ok mnist-backprop-s0 run 47961972086: epochs 24/100 phase 0 batch 31 rate 16.261 block-steps/s
+19:48:00 dispatched mnist-noprop-s1 -> run 47965566036 (resume 47954441374, target 100), active was 1
+19:53:03 shard ok mnist-noprop-s2 run 47962713399: epochs 24/100 phase 8 batch 332 rate 19.358 block-steps/s
+19:53:13 dispatched mnist-backprop-s1 -> run 47966278402 (resume 47955227939, target 100), active was 1
+20:08:24 shard ok mnist-noprop-s1 run 47965566036: epochs 24/100 phase 10 batch 0 rate 11.138 block-steps/s
+20:08:36 dispatched mnist-backprop-s2 -> run 47968366614 (resume 47958275069, target 100), active was 1
+20:18:43 shard ok mnist-backprop-s1 run 47966278402: epochs 27/100 phase 0 batch 1 rate 19.183 block-steps/s
+20:18:55 dispatched mnist-noprop-s0 -> run 47969767797 (resume 47959028159, target 100), active was 1
+20:34:02 shard ok mnist-backprop-s2 run 47968366614: epochs 25/100 phase 0 batch 0 rate 11.106 block-steps/s
+20:34:13 dispatched mnist-backprop-s0 -> run 47971871164 (resume 47961972086, target 100), active was 1
+20:44:22 shard ok mnist-noprop-s0 run 47969767797: epochs 26/100 phase 0 batch 22 rate 11.491 block-steps/s
+20:44:32 dispatched mnist-noprop-s1 -> run 47973246168 (resume 47965566036, target 100), active was 1
+20:59:40 shard ok mnist-backprop-s0 run 47971871164: epochs 26/100 phase 1 batch 0 rate 15.039 block-steps/s
+20:59:51 dispatched mnist-noprop-s2 -> run 47975243762 (resume 47962713399, target 100), active was 1
+21:09:58 shard ok mnist-noprop-s1 run 47973246168: epochs 29/100 phase 10 batch 0 rate 24.503 block-steps/s
+21:10:09 dispatched mnist-backprop-s2 -> run 47976639818 (resume 47968366614, target 100), active was 1
+21:25:18 shard ok mnist-noprop-s2 run 47975243762: epochs 28/100 phase 1 batch 320 rate 16.435 block-steps/s
+21:25:28 dispatched mnist-noprop-s0 -> run 47978670684 (resume 47969767797, target 100), active was 1
+21:35:34 shard ok mnist-backprop-s2 run 47976639818: epochs 27/100 phase 0 batch 384 rate 10.968 block-steps/s
+21:35:45 dispatched mnist-backprop-s0 -> run 47980030247 (resume 47971871164, target 100), active was 1
+21:50:55 shard ok mnist-noprop-s0 run 47978670684: epochs 31/100 phase 3 batch 253 rate 25.449 block-steps/s
+21:51:05 dispatched mnist-backprop-s1 -> run 47981996751 (resume 47966278402, target 100), active was 1
+22:01:12 shard ok mnist-backprop-s0 run 47980030247: epochs 30/100 phase 0 batch 445 rate 18.627 block-steps/s
+22:01:23 dispatched mnist-backprop-s2 -> run 47983279926 (resume 47976639818, target 100), active was 1
+22:16:32 shard ok mnist-backprop-s1 run 47981996751: epochs 30/100 phase 0 batch 0 rate 14.564 block-steps/s
+22:16:43 dispatched mnist-noprop-s2 -> run 47985296849 (resume 47975243762, target 100), active was 1
+22:26:48 shard ok mnist-backprop-s2 run 47983279926: epochs 31/100 phase 0 batch 436 rate 18.817 block-steps/s
+22:26:59 dispatched mnist-noprop-s1 -> run 47986618306 (resume 47973246168, target 100), active was 1
+22:42:09 shard ok mnist-noprop-s2 run 47985296849: epochs 32/100 phase 10 batch 0 rate 23.316 block-steps/s
+22:42:19 dispatched mnist-backprop-s1 -> run 47988572888 (resume 47981996751, target 100), active was 1
+22:52:25 shard ok mnist-noprop-s1 run 47986618306: epochs 32/100 phase 0 batch 130 rate 11.176 block-steps/s
+22:52:36 dispatched mnist-backprop-s0 -> run 47989857761 (resume 47980030247, target 100), active was 1
+23:07:44 shard ok mnist-backprop-s1 run 47988572888: epochs 32/100 phase 0 batch 395 rate 11.136 block-steps/s
+23:07:54 dispatched mnist-noprop-s0 -> run 47991811148 (resume 47978670684, target 100), active was 1
+23:18:00 shard ok mnist-backprop-s0 run 47989857761: epochs 33/100 phase 0 batch 262 rate 10.533 block-steps/s
+23:18:11 dispatched mnist-backprop-s2 -> run 47993184395 (resume 47983279926, target 100), active was 1
+23:28:17 shard ok mnist-noprop-s0 run 47991811148: epochs 34/100 phase 10 batch 0 rate 15.693 block-steps/s
+23:28:28 dispatched mnist-noprop-s1 -> run 47994512143 (resume 47986618306, target 100), active was 1
+23:43:36 shard ok mnist-backprop-s2 run 47993184395: epochs 35/100 phase 0 batch 300 rate 17.767 block-steps/s
+23:43:48 dispatched mnist-backprop-s1 -> run 47996508861 (resume 47988572888, target 100), active was 1
+23:53:54 shard ok mnist-noprop-s1 run 47994512143: epochs 37/100 phase 3 batch 321 rate 25.376 block-steps/s
+23:54:05 dispatched mnist-noprop-s2 -> run 47997839767 (resume 47985296849, target 100), active was 1
+00:09:14 shard ok mnist-backprop-s1 run 47996508861: epochs 35/100 phase 0 batch 0 rate 11.146 block-steps/s
+00:09:25 dispatched mnist-backprop-s0 -> run 47999866374 (resume 47989857761, target 100), active was 1
+00:19:32 shard ok mnist-noprop-s2 run 47997839767: epochs 35/100 phase 0 batch 0 rate 10.974 block-steps/s
+00:19:43 dispatched mnist-noprop-s0 -> run 48001293556 (resume 47991811148, target 100), active was 1
+00:34:51 shard ok mnist-backprop-s0 run 47999866374: epochs 36/100 phase 0 batch 286 rate 14.802 block-steps/s
+00:35:02 dispatched mnist-backprop-s1 -> run 48003407029 (resume 47996508861, target 100), active was 1
+00:45:09 shard ok mnist-noprop-s0 run 48001293556: epochs 39/100 phase 7 batch 202 rate 23.09 block-steps/s
+00:45:20 dispatched mnist-noprop-s2 -> run 48004813623 (resume 47997839767, target 100), active was 1
+00:55:27 shard ok mnist-backprop-s1 run 48003407029: epochs 39/100 phase 1 batch 0 rate 23.033 block-steps/s
+00:55:38 dispatched mnist-backprop-s2 -> run 48006254370 (resume 47993184395, target 100), active was 1
+01:05:46 shard ok mnist-noprop-s2 run 48004813623: epochs 39/100 phase 10 batch 0 rate 22.167 block-steps/s
+01:05:57 dispatched mnist-backprop-s0 -> run 48007687111 (resume 47999866374, target 100), active was 1
+01:21:07 shard ok mnist-backprop-s2 run 48006254370: epochs 40/100 phase 0 batch 212 rate 22.77 block-steps/s
+01:21:18 dispatched mnist-noprop-s1 -> run 48009882736 (resume 47994512143, target 100), active was 1
+01:31:24 shard ok mnist-backprop-s0 run 48007687111: epochs 39/100 phase 0 batch 171 rate 11.069 block-steps/s
+01:31:35 dispatched mnist-noprop-s0 -> run 48011357953 (resume 48001293556, target 100), active was 1
+01:46:46 shard ok mnist-noprop-s1 run 48009882736: epochs 42/100 phase 1 batch 330 rate 23.35 block-steps/s
+01:46:57 dispatched mnist-backprop-s1 -> run 48013585467 (resume 48003407029, target 100), active was 1
+01:57:04 shard ok mnist-noprop-s0 run 48011357953: epochs 43/100 phase 8 batch 297 rate 19.473 block-steps/s
+01:57:15 dispatched mnist-noprop-s2 -> run 48015065622 (resume 48004813623, target 100), active was 1
+02:12:24 shard ok mnist-backprop-s1 run 48013585467: epochs 42/100 phase 0 batch 388 rate 14.518 block-steps/s
+02:12:36 dispatched mnist-backprop-s0 -> run 48017400772 (resume 48007687111, target 100), active was 1
+02:22:43 shard ok mnist-noprop-s2 run 48015065622: epochs 42/100 phase 8 batch 340 rate 14.681 block-steps/s
+02:22:54 dispatched mnist-backprop-s2 -> run 48019009222 (resume 48006254370, target 100), active was 1
+02:38:04 shard ok mnist-backprop-s0 run 48017400772: epochs 41/100 phase 0 batch 209 rate 10.954 block-steps/s
+02:38:15 dispatched mnist-backprop-s0 -> run 48021456272 (resume 48017400772, target 100), active was 1

@@ -1,0 +1,27 @@
+{
+ "shards": [
+  {
+   "start_utc": "2026-12-08T00:20:59+00:00",
+   "github_run_id": "47952739761",
+   "cpu": "AMD EPYC 7763 64-Core Processor",
+   "nproc": 4,
+   "torch_threads": 2,
+   "torch": "2.15.0+cpu",
+   "python": "3.12.16",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "data_sha256": "29cb2ad53a4b83dc13a413c44675ac385e4656a3cfdf151ff071d7b1f3789d28",
+   "end_utc": "2026-12-08T00:30:06+00:00",
+   "seconds": 551.7,
+   "to": [
+    0,
+    10,
+    0
+   ]
+  }
+ ],
+ "total_shard_seconds": 551.7
+}

@@ -153,7 +153,139 @@
     0,
     0
    ]
+  },
+  {
+   "start_utc": "2026-12-08T01:28:07+00:00",
+   "github_run_id": "47962713399",
+   "cpu": "Intel(R) Xeon(R) 6975P-C",
+   "nproc": 4,
+   "torch_threads": 2,
+   "torch": "2.15.0+cpu",
+   "python": "3.12.16",
+   "from": [
+    20,
+    0,
+    0
+   ],
+   "data_sha256": "55c41ac0f5a8c45648c69c8349247c8db8573ea50fafdc37b5123844f825fae0",
+   "end_utc": "2026-12-08T01:49:06+00:00",
+   "seconds": 1260.0,
+   "to": [
+    24,
+    8,
+    332
+   ]
+  },
+  {
+   "start_utc": "2026-12-08T03:00:29+00:00",
+   "github_run_id": "47975243762",
+   "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "nproc": 4,
+   "torch_threads": 2,
+   "torch": "2.15.0+cpu",
+   "python": "3.12.16",
+   "from": [
+    24,
+    8,
+    332
+   ],
+   "data_sha256": "55c41ac0f5a8c45648c69c8349247c8db8573ea50fafdc37b5123844f825fae0",
+   "end_utc": "2026-12-08T03:21:27+00:00",
+   "seconds": 1260.0,
+   "to": [
+    28,
+    1,
+    320
+   ]
+  },
+  {
+   "start_utc": "2026-12-08T04:17:10+00:00",
+   "github_run_id": "47985296849",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "nproc": 4,
+   "torch_threads": 2,
+   "torch": "2.15.0+cpu",
+   "python": "3.12.16",
+   "from": [
+    28,
+    1,
+    320
+   ],
+   "data_sha256": "55c41ac0f5a8c45648c69c8349247c8db8573ea50fafdc37b5123844f825fae0",
+   "end_utc": "2026-12-08T04:38:00+00:00",
+   "seconds": 1251.6,
+   "to": [
+    32,
+    10,
+    0
+   ]
+  },
+  {
+   "start_utc": "2026-12-08T05:54:42+00:00",
+   "github_run_id": "47997839767",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "nproc": 4,
+   "torch_threads": 2,
+   "torch": "2.15.0+cpu",
+   "python": "3.12.16",
+   "from": [
+    32,
+    10,
+    0
+   ],
+   "data_sha256": "55c41ac0f5a8c45648c69c8349247c8db8573ea50fafdc37b5123844f825fae0",
+   "end_utc": "2026-12-08T06:16:11+00:00",
+   "seconds": 1291.3,
+   "to": [
+    35,
+    0,
+    0
+   ]
+  },
+  {
+   "start_utc": "2026-12-08T06:45:52+00:00",
+   "github_run_id": "48004813623",
+   "cpu": "AMD EPYC 9V45 96-Core Processor",
+   "nproc": 4,
+   "torch_threads": 2,
+   "torch": "2.15.0+cpu",
+   "python": "3.12.16",
+   "from": [
+    35,
+    0,
+    0
+   ],
+   "data_sha256": "55c41ac0f5a8c45648c69c8349247c8db8573ea50fafdc37b5123844f825fae0",
+   "end_utc": "2026-12-08T07:04:51+00:00",
+   "seconds": 1140.8,
+   "to": [
+    39,
+    10,
+    0
+   ]
+  },
+  {
+   "start_utc": "2026-12-08T07:57:53+00:00",
+   "github_run_id": "48015065622",
+   "cpu": "AMD EPYC 9V74 80-Core Processor",
+   "nproc": 4,
+   "torch_threads": 2,
+   "torch": "2.15.0+cpu",
+   "python": "3.12.16",
+   "from": [
+    39,
+    10,
+    0
+   ],
+   "data_sha256": "55c41ac0f5a8c45648c69c8349247c8db8573ea50fafdc37b5123844f825fae0",
+   "end_utc": "2026-12-08T08:18:51+00:00",
+   "seconds": 1260.0,
+   "to": [
+    42,
+    8,
+    340
+   ]
   }
  ],
- "total_shard_seconds": 8281.5
+ "total_shard_seconds": 15745.199999999999
 }

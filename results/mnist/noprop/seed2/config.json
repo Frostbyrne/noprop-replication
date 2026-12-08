@@ -15,7 +15,7 @@
  "full_eval_every": 5,
  "eval_runs": 5,
  "out_init": "default",
- "epochs_target": 20,
+ "epochs_target": 100,
  "schedule_alpha_bar": [
   9.999999747378752e-06,
   0.024091724306344986,

@@ -74,3 +74,80 @@ RESUMED epoch=16 phase=1 batch=0
   epoch 20 phase 1/1 batch 462/469 1.86 batch/s elapsed 811s
 {"epoch": 20, "train_secs": 253.3, "steps_per_sec": 1.851, "train_loss": 0.0279, "train_ce": 0.0279, "train_acc_running": 99.4267, "bp_alpha": "0.6759 0.6044 0.5385 0.5574 0.5369 0.5979 0.7941 0.9224 0.9348 0.9717", "embed_norm": 3.1623, "test_acc": 99.26, "test_acc_per_class": "99.7 99.8 98.3 99.6 99.2 99.4 99.1 99.4 99.4 98.7", "test_acc_runs": "99.26 99.27 99.27 99.27 99.28", "test_acc_mean5": 99.27, "train_acc": 99.785, "eval_secs": 187.2}
 DONE at epoch=20 phase=0 batch=0
+RESUMED epoch=20 phase=0 batch=0
+  epoch 21 phase 1/1 batch 200/469 1.10 batch/s elapsed 183s
+  epoch 21 phase 1/1 batch 400/469 1.11 batch/s elapsed 364s
+{"epoch": 21, "train_secs": 423.7, "steps_per_sec": 1.106, "train_loss": 0.0239, "train_ce": 0.0239, "train_acc_running": 99.485, "bp_alpha": "0.6736 0.6017 0.5380 0.5529 0.5371 0.5978 0.7969 0.9211 0.9416 0.9717", "embed_norm": 3.1623, "test_acc": 99.34, "test_acc_per_class": "99.7 99.8 99.3 99.5 98.7 99.2 99.0 99.8 99.1 99.2", "eval_secs": 31.0}
+  epoch 22 phase 1/1 batch 131/469 1.11 batch/s elapsed 575s
+  epoch 22 phase 1/1 batch 331/469 1.11 batch/s elapsed 756s
+{"epoch": 22, "train_secs": 423.8, "steps_per_sec": 1.106, "train_loss": 0.0246, "train_ce": 0.0246, "train_acc_running": 99.445, "bp_alpha": "0.6574 0.5968 0.5385 0.5382 0.5496 0.5741 0.8069 0.9168 0.9445 0.9737", "embed_norm": 3.1623, "test_acc": 99.41, "test_acc_per_class": "99.9 99.9 99.4 99.7 98.9 99.3 99.0 99.3 99.4 99.2", "eval_secs": 30.3}
+  epoch 23 phase 1/1 batch 62/469 1.11 batch/s elapsed 967s
+  epoch 23 phase 1/1 batch 262/469 1.11 batch/s elapsed 1147s
+CHECKPOINTED at epoch=22 phase=0 batch=387
+RESUMED epoch=22 phase=0 batch=387
+{"epoch": 23, "train_secs": 423.4, "steps_per_sec": 1.107, "train_loss": 0.0201, "train_ce": 0.0201, "train_acc_running": 99.565, "bp_alpha": "0.6595 0.6074 0.5165 0.5442 0.5454 0.5721 0.8055 0.9187 0.9476 0.9748", "embed_norm": 3.1623, "test_acc": 99.4, "test_acc_per_class": "99.8 99.7 99.5 99.5 99.9 99.1 98.7 99.4 99.5 98.7", "eval_secs": 30.5}
+  epoch 24 phase 1/1 batch 118/469 1.11 batch/s elapsed 213s
+  epoch 24 phase 1/1 batch 318/469 1.11 batch/s elapsed 393s
+{"epoch": 24, "train_secs": 421.7, "steps_per_sec": 1.112, "train_loss": 0.0212, "train_ce": 0.0212, "train_acc_running": 99.5267, "bp_alpha": "0.6667 0.6166 0.5169 0.5474 0.5558 0.5629 0.8056 0.9200 0.9501 0.9748", "embed_norm": 3.1623, "test_acc": 99.47, "test_acc_per_class": "99.9 99.9 99.4 99.8 99.9 99.3 99.1 99.3 99.0 99.0", "eval_secs": 30.8}
+  epoch 25 phase 1/1 batch 49/469 1.11 batch/s elapsed 603s
+  epoch 25 phase 1/1 batch 249/469 1.11 batch/s elapsed 783s
+  epoch 25 phase 1/1 batch 449/469 1.11 batch/s elapsed 964s
+{"epoch": 25, "train_secs": 422.9, "steps_per_sec": 1.109, "train_loss": 0.0207, "train_ce": 0.0207, "train_acc_running": 99.5283, "bp_alpha": "0.6630 0.6162 0.5327 0.5504 0.5380 0.5734 0.8041 0.9200 0.9522 0.9756", "embed_norm": 3.1623, "test_acc": 99.38, "test_acc_per_class": "99.8 100.0 99.0 99.6 99.6 99.4 98.9 99.4 99.4 98.6", "test_acc_runs": "99.38 99.38 99.38 99.38 99.38", "test_acc_mean5": 99.38, "train_acc": 99.8867, "eval_secs": 293.9}
+CHECKPOINTED at epoch=25 phase=0 batch=0
+RESUMED epoch=25 phase=0 batch=0
+  epoch 26 phase 1/1 batch 200/469 1.10 batch/s elapsed 184s
+  epoch 26 phase 1/1 batch 400/469 1.10 batch/s elapsed 364s
+{"epoch": 26, "train_secs": 424.3, "steps_per_sec": 1.105, "train_loss": 0.0176, "train_ce": 0.0176, "train_acc_running": 99.605, "bp_alpha": "0.6651 0.6111 0.5358 0.5263 0.5371 0.5719 0.8017 0.9194 0.9541 0.9740", "embed_norm": 3.1623, "test_acc": 99.41, "test_acc_per_class": "99.8 99.9 99.7 99.2 99.8 99.4 99.0 99.1 99.3 98.8", "eval_secs": 26.4}
+  epoch 27 phase 1/1 batch 131/469 1.10 batch/s elapsed 572s
+  epoch 27 phase 1/1 batch 331/469 1.10 batch/s elapsed 755s
+{"epoch": 27, "train_secs": 427.7, "steps_per_sec": 1.096, "train_loss": 0.0176, "train_ce": 0.0176, "train_acc_running": 99.605, "bp_alpha": "0.6659 0.6099 0.5466 0.5343 0.5255 0.5743 0.8039 0.9191 0.9576 0.9726", "embed_norm": 3.1623, "test_acc": 99.54, "test_acc_per_class": "99.9 100.0 99.4 99.6 99.9 99.4 99.4 99.4 99.6 98.7", "eval_secs": 27.1}
+  epoch 28 phase 1/1 batch 62/469 1.10 batch/s elapsed 964s
+  epoch 28 phase 1/1 batch 262/469 1.10 batch/s elapsed 1149s
+CHECKPOINTED at epoch=27 phase=0 batch=384
+RESUMED epoch=27 phase=0 batch=384
+{"epoch": 28, "train_secs": 398.0, "steps_per_sec": 1.178, "train_loss": 0.019, "train_ce": 0.019, "train_acc_running": 99.5567, "bp_alpha": "0.6564 0.6051 0.5336 0.5530 0.5198 0.5818 0.7981 0.9217 0.9605 0.9718", "embed_norm": 3.1623, "test_acc": 99.39, "test_acc_per_class": "99.8 100.0 99.5 99.6 99.5 98.9 99.0 99.5 99.1 98.9", "eval_secs": 15.3}
+  epoch 29 phase 1/1 batch 115/469 1.88 batch/s elapsed 123s
+  epoch 29 phase 1/1 batch 315/469 1.88 batch/s elapsed 229s
+{"epoch": 29, "train_secs": 248.9, "steps_per_sec": 1.883, "train_loss": 0.0175, "train_ce": 0.0175, "train_acc_running": 99.59, "bp_alpha": "0.6501 0.6029 0.5337 0.5540 0.5221 0.5493 0.7879 0.9214 0.9625 0.9717", "embed_norm": 3.1623, "test_acc": 99.46, "test_acc_per_class": "99.7 100.0 99.5 99.7 99.6 99.2 99.0 99.5 99.2 99.1", "eval_secs": 15.8}
+  epoch 30 phase 1/1 batch 46/469 1.89 batch/s elapsed 350s
+  epoch 30 phase 1/1 batch 246/469 1.89 batch/s elapsed 456s
+  epoch 30 phase 1/1 batch 446/469 1.89 batch/s elapsed 561s
+{"epoch": 30, "train_secs": 246.4, "steps_per_sec": 1.902, "train_loss": 0.0161, "train_ce": 0.0161, "train_acc_running": 99.61, "bp_alpha": "0.6840 0.5714 0.4974 0.5817 0.5075 0.5731 0.7864 0.9195 0.9630 0.9722", "embed_norm": 3.1623, "test_acc": 99.43, "test_acc_per_class": "99.9 100.0 99.1 99.4 99.5 99.2 99.3 99.3 99.4 99.1", "test_acc_runs": "99.43 99.43 99.43 99.43 99.43", "test_acc_mean5": 99.43, "train_acc": 99.9117, "eval_secs": 184.2}
+  epoch 31 phase 1/1 batch 177/469 1.89 batch/s elapsed 851s
+  epoch 31 phase 1/1 batch 377/469 1.88 batch/s elapsed 960s
+{"epoch": 31, "train_secs": 252.7, "steps_per_sec": 1.855, "train_loss": 0.016, "train_ce": 0.016, "train_acc_running": 99.6317, "bp_alpha": "0.6918 0.5888 0.4813 0.5714 0.5399 0.5802 0.7678 0.9237 0.9658 0.9712", "embed_norm": 3.1623, "test_acc": 99.48, "test_acc_per_class": "99.8 100.0 99.3 99.6 99.6 98.9 99.1 99.6 99.7 99.1", "eval_secs": 18.9}
+  epoch 32 phase 1/1 batch 108/469 1.88 batch/s elapsed 1086s
+  epoch 32 phase 1/1 batch 308/469 1.88 batch/s elapsed 1192s
+CHECKPOINTED at epoch=31 phase=0 batch=436
+RESUMED epoch=31 phase=0 batch=436
+{"epoch": 32, "train_secs": 249.7, "steps_per_sec": 1.877, "train_loss": 0.0153, "train_ce": 0.0153, "train_acc_running": 99.5933, "bp_alpha": "0.7005 0.5904 0.4735 0.5742 0.5259 0.5735 0.7682 0.9229 0.9686 0.9707", "embed_norm": 3.1623, "test_acc": 99.45, "test_acc_per_class": "99.7 99.7 99.4 99.6 99.6 99.2 99.2 99.7 99.5 98.8", "eval_secs": 18.2}
+  epoch 33 phase 1/1 batch 167/469 1.81 batch/s elapsed 130s
+  epoch 33 phase 1/1 batch 367/469 1.79 batch/s elapsed 243s
+{"epoch": 33, "train_secs": 262.8, "steps_per_sec": 1.784, "train_loss": 0.014, "train_ce": 0.014, "train_acc_running": 99.6633, "bp_alpha": "0.7157 0.6013 0.4951 0.5927 0.5194 0.5734 0.7673 0.9213 0.9720 0.9700", "embed_norm": 3.1623, "test_acc": 99.33, "test_acc_per_class": "99.7 99.9 98.2 99.7 99.9 99.2 99.1 99.6 99.0 99.0", "eval_secs": 17.7}
+  epoch 34 phase 1/1 batch 98/469 1.78 batch/s elapsed 374s
+  epoch 34 phase 1/1 batch 298/469 1.78 batch/s elapsed 488s
+{"epoch": 34, "train_secs": 267.1, "steps_per_sec": 1.755, "train_loss": 0.013, "train_ce": 0.013, "train_acc_running": 99.6517, "bp_alpha": "0.7147 0.6006 0.4944 0.5939 0.5210 0.5734 0.7716 0.9124 0.9735 0.9695", "embed_norm": 3.1623, "test_acc": 99.47, "test_acc_per_class": "99.9 99.6 99.4 99.5 99.8 99.2 99.0 99.7 99.6 98.9", "eval_secs": 18.2}
+  epoch 35 phase 1/1 batch 29/469 1.77 batch/s elapsed 620s
+  epoch 35 phase 1/1 batch 229/469 1.77 batch/s elapsed 734s
+  epoch 35 phase 1/1 batch 429/469 1.77 batch/s elapsed 848s
+{"epoch": 35, "train_secs": 266.2, "steps_per_sec": 1.761, "train_loss": 0.0139, "train_ce": 0.0139, "train_acc_running": 99.655, "bp_alpha": "0.7145 0.6006 0.4945 0.5938 0.5249 0.5787 0.7732 0.9124 0.9757 0.9661", "embed_norm": 3.1623, "test_acc": 99.47, "test_acc_per_class": "99.7 99.7 99.6 99.4 99.7 99.2 99.3 99.2 99.6 99.2", "test_acc_runs": "99.47 99.48 99.47 99.48 99.47", "test_acc_mean5": 99.474, "train_acc": 99.9233, "eval_secs": 225.1}
+  epoch 36 phase 1/1 batch 160/469 1.77 batch/s elapsed 1184s
+CHECKPOINTED at epoch=35 phase=0 batch=300
+RESUMED epoch=35 phase=0 batch=300
+{"epoch": 36, "train_secs": 240.1, "steps_per_sec": 1.952, "train_loss": 0.0134, "train_ce": 0.0134, "train_acc_running": 99.675, "bp_alpha": "0.7150 0.6007 0.4899 0.5966 0.5256 0.5622 0.7865 0.9157 0.9759 0.9676", "embed_norm": 3.1623, "test_acc": 99.43, "test_acc_per_class": "99.8 99.9 99.5 99.4 99.5 99.2 99.0 99.5 99.7 98.7", "eval_secs": 17.1}
+  epoch 37 phase 1/1 batch 31/469 2.27 batch/s elapsed 107s
+  epoch 37 phase 1/1 batch 231/469 2.27 batch/s elapsed 195s
+  epoch 37 phase 1/1 batch 431/469 2.26 batch/s elapsed 285s
+{"epoch": 37, "train_secs": 208.8, "steps_per_sec": 2.245, "train_loss": 0.0131, "train_ce": 0.0131, "train_acc_running": 99.6733, "bp_alpha": "0.7149 0.6002 0.4899 0.5914 0.5264 0.5612 0.7897 0.9124 0.9776 0.9668", "embed_norm": 3.1623, "test_acc": 99.45, "test_acc_per_class": "99.5 99.9 99.3 99.8 99.9 99.6 99.4 98.8 99.5 98.8", "eval_secs": 19.4}
+  epoch 38 phase 1/1 batch 162/469 2.25 batch/s elapsed 394s
+  epoch 38 phase 1/1 batch 362/469 2.25 batch/s elapsed 483s
+{"epoch": 38, "train_secs": 207.0, "steps_per_sec": 2.265, "train_loss": 0.0124, "train_ce": 0.0124, "train_acc_running": 99.695, "bp_alpha": "0.7126 0.5996 0.4901 0.5902 0.5249 0.5549 0.7927 0.9096 0.9788 0.9660", "embed_norm": 3.1623, "test_acc": 99.36, "test_acc_per_class": "99.8 99.7 99.2 99.5 99.9 99.2 98.5 99.7 99.1 98.8", "eval_secs": 15.9}
+  epoch 39 phase 1/1 batch 93/469 2.26 batch/s elapsed 585s
+  epoch 39 phase 1/1 batch 293/469 2.26 batch/s elapsed 673s
+{"epoch": 39, "train_secs": 206.3, "steps_per_sec": 2.272, "train_loss": 0.0129, "train_ce": 0.0129, "train_acc_running": 99.66, "bp_alpha": "0.7123 0.5988 0.4886 0.5960 0.5258 0.5511 0.7954 0.9102 0.9788 0.9668", "embed_norm": 3.1623, "test_acc": 99.46, "test_acc_per_class": "99.7 99.9 99.6 99.8 99.8 99.4 98.5 99.4 99.6 98.7", "eval_secs": 19.2}
+  epoch 40 phase 1/1 batch 24/469 2.26 batch/s elapsed 780s
+  epoch 40 phase 1/1 batch 224/469 2.27 batch/s elapsed 866s
+  epoch 40 phase 1/1 batch 424/469 2.27 batch/s elapsed 952s
+{"epoch": 40, "train_secs": 201.9, "steps_per_sec": 2.322, "train_loss": 0.013, "train_ce": 0.013, "train_acc_running": 99.67, "bp_alpha": "0.7125 0.5990 0.4887 0.5962 0.5280 0.5529 0.7967 0.9070 0.9794 0.9649", "embed_norm": 3.1623, "test_acc": 99.49, "test_acc_per_class": "99.7 99.9 99.4 99.8 99.8 99.3 99.3 99.7 99.3 98.6", "test_acc_runs": "99.49 99.49 99.49 99.49 99.49", "test_acc_mean5": 99.49, "train_acc": 99.925, "eval_secs": 196.0}
+  epoch 41 phase 1/1 batch 155/469 2.28 batch/s elapsed 1236s
+CHECKPOINTED at epoch=40 phase=0 batch=212

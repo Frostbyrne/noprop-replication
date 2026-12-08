@@ -128,9 +128,10 @@ def main():
     missing = [k for k, r in PLAN.items() if read(r["result_dir"]) is None]
     if missing:
         out += ["## Not run", "",
-                "These planned runs have no results (zero epochs trained). This is not a failure to reproduce. "
-                "`cifar10-noprop-s0` and `cifar10-backprop-s0` were started, but both first shards timed out "
-                "while downloading CIFAR-10 on the runner; all others were not started (compute budget):", "",
+                "These planned runs have no results (zero completed epochs). This is not a failure to reproduce. "
+                "Runs listed here are either queued behind the MNIST extension or not started (compute budget). "
+                "(The first CIFAR-10 attempts on 2026-12-07 timed out downloading the dataset on the runner; "
+                "datasets are now fetched once by `dataset.yml` into the Actions cache.)", "",
                 ", ".join(f"`{k}`" for k in missing), ""]
     open(os.path.join(ROOT, "results", "SUMMARY.md"), "w").write("\n".join(out) + "\n")
     print("\n".join(out))
