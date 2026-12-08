@@ -1,0 +1,39 @@
+cff-version: 1.2.0
+message: "If you use this replication, please cite it and the original paper."
+title: "Replication of 'NoProp: Training Neural Networks without (Full) Back-propagation or (Full) Forward-propagation'"
+type: software
+authors:
+  - name: Frostbyrne
+repository-code: "https://github.com/Frostbyrne/noprop-replication"
+url: "https://frostbyrne.github.io/noprop-replication/"
+license: MIT
+version: 0.9.0
+date-released: 2026-12-07
+keywords:
+  - noprop
+  - backpropagation-free
+  - replication
+  - reproducibility
+  - deep-learning
+references:
+  - type: conference-paper
+    title: "NoProp: Training Neural Networks without Full Back-propagation or Full Forward-propagation"
+    authors:
+      - family-names: Li
+        given-names: Qinyu
+      - family-names: Teh
+        given-names: Yee Whye
+      - family-names: Pascanu
+        given-names: Razvan
+    collection-title: "Conference on Lifelong Learning Agents (CoLLAs)"
+    year: 2025
+    identifiers:
+      - type: other
+        value: "arXiv:2503.24322"
+preferred-citation:
+  type: software
+  title: "Replication of 'NoProp: Training Neural Networks without (Full) Back-propagation or (Full) Forward-propagation'"
+  authors:
+    - name: Frostbyrne
+  repository-code: "https://github.com/Frostbyrne/noprop-replication"
+  year: 2026

@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replication: NoProp (Li, Teh, Pascanu) — interim report</title>
+<meta name="description" content="Independent multi-seed replication of NoProp (arXiv 2503.24322): NoProp-DT vs a matched backprop baseline in the paper's architecture, CPU GitHub Actions. Interim: MNIST at 20 of 100 epochs.">
+<style>
+:root{color-scheme:light dark;--bg:#fcfcfb;--fg:#0b0b0b;--fg2:#52514e;--rule:#e4e3df;--card:#f3f2ef;--link:#1f63b8;--code:#efeeea;
+--ok:#0e7a52;--part:#9a6700;--no:#b42318;--nt:#52514e}
+@media (prefers-color-scheme:dark){:root{--bg:#1a1a19;--fg:#f0efec;--fg2:#c3c2b7;--rule:#3a3a37;--card:#242423;--link:#7fb2f0;--code:#2a2a28;
+--ok:#4cc38a;--part:#e0b146;--no:#f0817f;--nt:#c3c2b7}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:980px;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1{font-size:1.7rem;line-height:1.25;margin:.5rem 0 1rem}
+h2{font-size:1.3rem;margin-top:2.5rem;padding-top:.5rem;border-top:1px solid var(--rule)}
+h3{font-size:1.08rem;margin-top:1.8rem}
+a{color:var(--link)}
+p,li{max-width:75ch}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:var(--code);border-radius:4px}
+code{padding:.1em .3em}
+pre{padding:.8rem;overflow-x:auto;line-height:1.45}
+pre code{background:none;padding:0}
+.tw{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;font-size:.92rem;min-width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{color:var(--fg2);font-weight:600}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
+figure{margin:1.2rem 0}
+figure img{width:100%;height:auto;display:block;background:#fcfcfb;border-radius:6px;border:1px solid var(--rule)}
+figcaption{color:var(--fg2);font-size:.9rem;margin-top:.4rem}
+.meta{color:var(--fg2);font-size:.95rem}
+.v{font-weight:700;white-space:nowrap}
+.v.ok{color:var(--ok)}.v.part{color:var(--part)}.v.no{color:var(--no)}.v.nt{color:var(--nt)}
+.v::before{font-weight:700;margin-right:.3em}
+.v.ok::before{content:"✓"}.v.part::before{content:"◐"}.v.no::before{content:"✗"}.v.nt::before{content:"–"}
+.note{background:var(--card);border-left:4px solid var(--part);padding:.7rem 1rem;border-radius:4px;margin:1rem 0}
+nav.toc{background:var(--card);padding:.6rem 1rem;border-radius:6px;font-size:.95rem}
+nav.toc a{margin-right:.9rem;white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<p class="meta">Independent replication · interim report, 7 December 2026 · <a href="https://github.com/Frostbyrne/noprop-replication">repository</a></p>
+<h1>Replication of “NoProp: Training Neural Networks without (Full) Back-propagation or (Full) Forward-propagation”</h1>
+<p>Paper: Qinyu Li, Yee Whye Teh, Razvan Pascanu. CoLLAs 2025. <a href="https://arxiv.org/abs/2503.24322">arXiv:2503.24322</a> (v1 March 2025, v2 August 2025). No official code has been released. Everything here was re-implemented from the paper text; every ambiguity we had to resolve is listed in <a href="https://github.com/Frostbyrne/noprop-replication/blob/main/DEVIATIONS.md"><code>DEVIATIONS.md</code></a>.</p>
+<p>We are not affiliated with the authors. The paper gives the architecture (Fig. 5), hyperparameters (Table 4) and parameter counts (Table 5) in enough detail that the block could be rebuilt with exactly matching parameter counts. Where we could not recover a detail, we say so.</p>
+<div class="note"><strong>Status: reduced budget.</strong> Only MNIST has been trained: 3 seeds × {NoProp-DT, backprop}, one-hot labels, <strong>20 of the paper's 100 epochs</strong>. No CIFAR epoch was trained. A result at reduced budget can only be <em>consistent</em> or <em>inconsistent</em> with the paper; it cannot reproduce the paper's final numbers. Claims we did not run are marked “Not tested”, which is not evidence against them.</div>
+<nav class="toc"><a href="#tldr">Verdicts</a><a href="#setup">Setup</a><a href="#results">Results</a><a href="#init">Baseline init finding</a><a href="#dev">Deviations</a><a href="#prior">Prior art</a><a href="#lim">Limitations</a><a href="#rerun">Rerun</a><a href="#cite">Cite</a></nav>
+
+<h2 id="tldr">Verdicts</h2>
+<p>Legend: <span class="v ok">Reproduced</span> · <span class="v part">Partially</span> · <span class="v no">Not reproduced</span> · <span class="v nt">Not tested</span>. Test accuracy is the mean of 5 stochastic inference runs per seed; ± is the SD across 3 seeds.</p>
+<div class="tw"><table>
+<thead><tr><th>Claim (paper)</th><th>Verdict</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td><strong>Table 5.</strong> Parameter counts of one discrete-time block: 0.92M (MNIST), 1.22M (CIFAR-10), 1.25M (CIFAR-100; 1.23M with dim=20).</td><td><span class="v ok">Reproduced</span></td><td>Our Fig. 5 block has 919,946 / 1,215,434 / 1,250,084 (1,229,604 with dim=20) parameters. This requires unpadded 3×3 convolutions and shows that Table 5 counts one block, so the T = 10 network has about 10× these. Checked by a unit test.</td></tr>
+<tr><td><strong>Table 1, MNIST.</strong> NoProp-DT matches backprop in the same architecture: 99.47 ± 0.05 vs 99.46 ± 0.06 test (one-hot, 100 epochs).</td><td><span class="v part">Partially</span><br><small>consistent at 20 / 100 epochs</small></td><td>At epoch 20: NoProp-DT 99.27 ± 0.05, backprop 99.33 ± 0.07. Paired difference −0.06 points, 95% t-interval [−0.33, +0.21] (n = 3). Both are about 0.15–0.2 below the paper's 100-epoch values and still rising. Parity at the paper's level is not yet tested; a gap of ≤ 0.1 point cannot be resolved with 3 seeds.</td></tr>
+<tr><td><strong>Table 1, train accuracy.</strong> NoProp-DT fits the training set less than backprop (MNIST 99.92 vs 100.0; CIFAR-10 95.0 vs 99.98; CIFAR-100 85.0 vs 98.6).</td><td><span class="v part">Partially</span><br><small>MNIST direction only</small></td><td>MNIST epoch 20: 99.56 ± 0.05 vs 99.78 ± 0.02, same direction. The large CIFAR gaps, which carry the claim, are not tested.</td></tr>
+<tr><td><strong>Eq. 17–19 baseline.</strong> Backprop through the same blocks reaches 99.46% on MNIST.</td><td><span class="v part">Partially</span><br><small>needs an unstated init</small></td><td>With PyTorch's default init of the output layer, all three seeds stalled at 70.7 / 79.2 / 69.6% (2–3 dead classes). With the output layer initialised to W<sub>embed</sub> it trains normally (99.27–99.40% at epoch 20). The paper states no initialisation. <a href="#init">Details.</a></td></tr>
+<tr><td><strong>Table 1, CIFAR-10.</strong> NoProp-DT 79.25 vs backprop 79.92 (one-hot, 150 epochs).</td><td><span class="v nt">Not tested</span></td><td>Not run. Both seed-0 first shards timed out while downloading the dataset on the runner; zero epochs trained.</td></tr>
+<tr><td><strong>Table 1, CIFAR-100.</strong> NoProp-DT 45.93 vs backprop 45.85.</td><td><span class="v nt">Not tested</span></td><td>Not run (budget).</td></tr>
+<tr><td><strong>Table 1, embeddings.</strong> dim=20 and prototype label embeddings; Fig. 7 embedding-init ablation.</td><td><span class="v nt">Not tested</span></td><td>Not run (budget). Planned as P4.</td></tr>
+<tr><td><strong>Table 3.</strong> NoProp-DT uses less GPU memory than backprop (0.49 vs 0.87 GB on MNIST).</td><td><span class="v nt">Not tested</span></td><td>CPU-only runners; GPU memory cannot be measured here.</td></tr>
+<tr><td><strong>Continuous time.</strong> NoProp-CT, NoProp-FM, adjoint baseline (Table 1, Fig. 4); Tiny ImageNet (Table 2).</td><td><span class="v nt">Not tested</span></td><td>Not implemented (budget: 500–1000 epochs with 1000-step inference).</td></tr>
+</tbody></table></div>
+
+<h2 id="setup">Setup</h2>
+<h3>Code and versions</h3>
+<ul>
+<li>PyTorch 2.15.0 (CPU wheel), torchvision 0.29.2, Python 3.12 (<code>actions/setup-python</code>; 3.12.16 recorded in every shard's <code>runinfo.json</code>). Pinned in <code>requirements-ci.txt</code>.</li>
+<li>Hardware: GitHub-hosted <code>ubuntu-latest</code> runners, 4 vCPU, float32, no AMP or <code>torch.compile</code>. PyTorch used 2 threads (its default on these runners). CPU models varied between shards: AMD EPYC 7763 / 9V45 / 9V74, Intel Xeon Platinum 8370C / 8573C, Intel Xeon 6973P-C / 6975P-C. Throughput ranged from 10.6 to 24 block-steps/s.</li>
+<li>Sharding: each Actions job trains for at most 21 minutes, then writes a checkpoint (model, all optimisers, torch RNG, data-order generator and current permutation, counters, running accumulators) as an artifact; the next job resumes it. Resume is bit-exact on the same machine (unit test). Shards on different CPU models can differ in the last floating-point bits, so a sharded run is a valid run of the protocol but not bit-identical to an unsharded one.</li>
+<li>At most 2 concurrent jobs for this repository; every job finished within its 30-minute limit. Each MNIST run took 2.0–2.3 runner-hours for 20 epochs.</li>
+</ul>
+<h3>Protocol</h3>
+<ul>
+<li>Architecture: Fig. 5 block, T = 10 blocks, each with its own image encoder; shared output layer p̂<sub>out</sub>.</li>
+<li>Hyperparameters (Table 4): AdamW, LR 1e-3 constant (no schedule is given), weight decay 1e-3, batch 128, η = 0.1. One AdamW per block plus one for p̂<sub>out</sub>.</li>
+<li>Noise schedule: Nichol–Dhariwal cosine on the paper's index convention (z<sub>0</sub> noise, z<sub>T</sub> clean), ᾱ clipped to ≤ 0.999 (the paper does not write the schedule out).</li>
+<li>NoProp-DT epoch = Algorithm 1: for t = 1..T, one shuffled pass over the data updating block t with the SNR-weighted MSE + cross-entropy on z<sub>T</sub> ~ q(z<sub>T</sub>|y) + KL term. Inference: Eq. 3 with noise.</li>
+<li>Backprop baseline: Eq. 17–19 through the same blocks, z<sub>t</sub> = (1−α<sub>t</sub>) z<sub>t−1</sub> + α<sub>t</sub> û<sub>t</sub>, α<sub>t</sub> = tanh(w<sub>t</sub>), cross-entropy end to end; p̂<sub>out</sub> initialised to W<sub>embed</sub> (see <a href="#init">below</a>).</li>
+<li>Data: standard splits, no augmentation, per-channel standardisation with training-set statistics. The MNIST raw-data SHA-256 is recorded per shard.</li>
+<li>Seeds 0, 1, 2 (init, data order, training noise). At every 5th epoch: 5 test inference runs with fixed eval seeds 1000–1004, plus one inference run over the training set. Other epochs: 1 test run.</li>
+<li>We report the final (matched) epoch, not the best epoch. The paper reports an SE over 15 values (3 seeds × 5 inference runs), which mixes inference noise with seed variation; we report the seed-level SD (n = 3) and give the paper-style SE in <code>results/SUMMARY.md</code> for comparison.</li>
+</ul>
+
+<h2 id="results">Results (MNIST, one-hot)</h2>
+<div class="tw"><table>
+<thead><tr><th>method</th><th>test, ep 5</th><th>test, ep 10</th><th>test, ep 15</th><th>test, ep 20</th><th>train, ep 20</th><th>paper test (100 ep)</th><th>paper train</th></tr></thead>
+<tbody>
+<tr><td>NoProp-DT</td><td class="n">98.85 ± 0.05</td><td class="n">99.08 ± 0.02</td><td class="n">99.22 ± 0.03</td><td class="n"><strong>99.27 ± 0.05</strong></td><td class="n">99.56 ± 0.05</td><td class="n">99.47 ± 0.05</td><td class="n">99.92</td></tr>
+<tr><td>Backprop (p̂<sub>out</sub> init = W<sub>embed</sub>)</td><td class="n">98.83 ± 0.19</td><td class="n">99.18 ± 0.06</td><td class="n">99.33 ± 0.07</td><td class="n"><strong>99.33 ± 0.07</strong></td><td class="n">99.78 ± 0.02</td><td class="n">99.46 ± 0.06</td><td class="n">100.0</td></tr>
+</tbody></table></div>
+<p>Per seed at epoch 20 (test): NoProp-DT 99.22 / 99.31 / 99.28; backprop 99.40 / 99.31 / 99.27. Paper values are Table 1 (± is the paper's SE over 15 values; ours is SD over 3 seeds).</p>
+<figure><img src="fig/mnist_accuracy.png" alt="MNIST test and train accuracy per epoch for three seeds of NoProp-DT and backprop, with the paper's 100-epoch values as dashed reference lines. Both methods are at 99.2 to 99.4 percent test accuracy at epoch 20, below the paper's 99.46 to 99.47."><figcaption>MNIST test accuracy (left; thin lines: 1 inference run per epoch; dots: 5-run mean at full-eval epochs) and train accuracy (right) for all 3 seeds. Dashed lines: paper Table 1 at 100 epochs.</figcaption></figure>
+<figure><img src="fig/mnist_paired_diff.png" alt="Paired NoProp-DT minus backprop test accuracy difference per seed at epochs 5, 10, 15 and 20, with means and 95 percent t-intervals that all include zero."><figcaption>NoProp-DT − backprop, paired by seed index. Means: +0.02, −0.10, −0.12, −0.06 points at epochs 5, 10, 15, 20; every 95% t-interval (n = 3) includes zero. The paper's 100-epoch difference is +0.01.</figcaption></figure>
+<p>Reading: at 20 epochs NoProp-DT trains this architecture to within about 0.1 point of the matched backprop baseline on MNIST, and fits the training set less, as in the paper. Neither method has reached the paper's final accuracy. Whether the gap closes, stays or widens by epoch 100 is not yet known.</p>
+<p>All numbers are in <a href="https://github.com/Frostbyrne/noprop-replication/blob/main/results/SUMMARY.md"><code>results/SUMMARY.md</code></a> and <a href="https://github.com/Frostbyrne/noprop-replication/blob/main/analysis/key_numbers.json"><code>analysis/key_numbers.json</code></a>; per-epoch logs (including per-block MSE) are in <code>results/mnist/&lt;method&gt;/seed&lt;k&gt;/metrics.csv</code>.</p>
+
+<h2 id="init">Finding: the literal backprop baseline fails with PyTorch's default initialisation</h2>
+<p>The baseline (Eq. 17–19) feeds each block's softmax output, mixed by z<sub>t</sub> = (1−α<sub>t</sub>) z<sub>t−1</sub> + α<sub>t</sub> û<sub>t</sub>, into a linear output layer p̂<sub>out</sub>, trained end to end with cross-entropy. With PyTorch's default <code>nn.Linear</code> init for p̂<sub>out</sub>, all three MNIST seeds stalled at 70.7 / 79.2 / 69.6% test accuracy after 3–6 epochs, with 2–3 digit classes at about 0% and the rest at about 99%.</p>
+<p>Mechanism (diagnosed on synthetic data and from per-class logs): the block softmaxes saturate on vertices of the simplex. A random p̂<sub>out</sub> maps only 3–5 of the 10 vertices to distinct classes at init (checked over 10 seeds). A class whose images land on a vertex already claimed by another class receives almost no gradient through the saturated softmax. Initialising p̂<sub>out</sub> to W<sub>embed</sub> (the identity for one-hot labels, bias 0) removes the problem: 93.9–98.3% after epoch 1, no class below 73%.</p>
+<figure><img src="fig/mnist_backprop_init.png" alt="Backprop test accuracy per epoch: with the identity output-layer init all seeds are near 99 percent; with PyTorch default init seeds plateau at 70 to 79 percent."><figcaption>Backprop baseline, 1 inference run per epoch. Grey: default init (stopped early, excluded from every comparison, kept in <code>results/mnist/backprop-defaultinit/</code>). Orange: p̂<sub>out</sub> = W<sub>embed</sub>, used for all reported numbers.</figcaption></figure>
+<p>NoProp-DT keeps the default init; its output layer is trained directly on z<sub>T</sub> ≈ u<sub>y</sub> and does not show this failure. <em>Speculation, untested:</em> the large spreads of the paper's backprop rows on CIFAR-100 (train 98.63 ± 1.34 one-hot, 94.28 ± 7.43 dim=20) and Tiny ImageNet (train 75.66 ± 33.67) could reflect occasional baseline failures of this kind.</p>
+
+<h2 id="dev">Deviations and ambiguities</h2>
+<p>The full list (16 spec-level ambiguities A1–A16, implementation decisions D1–D6, protocol items P-a–P-e) is in <a href="https://github.com/Frostbyrne/noprop-replication/blob/main/DEVIATIONS.md"><code>DEVIATIONS.md</code></a>; the reasoning is in <a href="https://github.com/Frostbyrne/noprop-replication/blob/main/SPEC.md"><code>SPEC.md</code></a>. The ones most likely to matter:</p>
+<div class="tw"><table>
+<thead><tr><th>ID</th><th>Paper</th><th>Our choice</th></tr></thead>
+<tbody>
+<tr><td>A1/A2</td><td>“a fixed cosine noise schedule”, no formula</td><td>Nichol–Dhariwal cosine, ᾱ ≤ 0.999. The last block's SNR weight (≈ 964 before the (T/2)η factor) is set entirely by this clip. A clip-sensitivity run was planned but not run.</td></tr>
+<tr><td>A6</td><td>“update the parameters for each time step sequentially”</td><td>One full shuffled data pass per block per epoch; separate AdamW per block; idle blocks get no update (tested).</td></tr>
+<tr><td>A7</td><td>v1: no augmentation; v2 removes the sentence; normalisation not stated</td><td>No augmentation; per-channel standardisation.</td></tr>
+<tr><td>A8</td><td>best vs final epoch not stated</td><td>Final epoch reported; best-epoch values are listed in SUMMARY.md and labelled test-set-selected.</td></tr>
+<tr><td>A11</td><td>backprop α<sub>t</sub> initialisation not stated</td><td>α<sub>t</sub> = 0.5 at init (w<sub>t</sub> = atanh 0.5).</td></tr>
+<tr><td>D1</td><td>Fig. 5 does not state padding</td><td>Unpadded convolutions (the only choice that matches Table 5).</td></tr>
+<tr><td>D6</td><td>p̂<sub>out</sub> initialisation not stated</td><td>Backprop: W<sub>embed</sub> (identity for one-hot); NoProp-DT: PyTorch default. See <a href="#init">finding</a>.</td></tr>
+<tr><td>P-b</td><td>100 epochs (MNIST), 150 (CIFAR)</td><td>MNIST 20 epochs (planned Stage A was 25). The LR is constant, so these runs are exact prefixes of 100-epoch runs and can be extended from their checkpoints.</td></tr>
+<tr><td>P-d</td><td>GPU</td><td>CPU float32, 2 PyTorch threads.</td></tr>
+</tbody></table></div>
+<p>Changes between arXiv v1 and v2 that matter for a replication: Table 1 numbers are identical; v2 removes the sentence “we do not apply any data augmentation”, drops the “gradient-free” and “superior accuracy vs back-propagation-free methods” wording, and reverses the text conclusion of the embedding-init ablation (v1: orthogonal/prototype “comparable to or outperform random”; v2: random “comparable to” them) with the same figure.</p>
+
+<h2 id="prior">Prior art</h2>
+<p>No official code exists, and we found no public OpenReview reviews. Numbers below are as claimed by their sources; we did not run these repositories.</p>
+<div class="tw"><table>
+<thead><tr><th>Source</th><th>What it does</th><th>Reported (unverified)</th></tr></thead>
+<tbody>
+<tr><td><a href="https://github.com/vpuhoff/noprop-dt-mnist-pytorch">vpuhoff/noprop-dt-mnist-pytorch</a></td><td>NoProp-DT on MNIST with deliberate changes (noise prediction, cosine LR, HPO)</td><td>States that the method as described “was unsuccessful”; 99.01% with modifications, single run.</td></tr>
+<tr><td><a href="https://github.com/yhgon/NoProp">yhgon/NoProp</a></td><td>NoProp-CT only, ResNet backbones</td><td>CIFAR-10 83.9% (ResNet-18), single run.</td></tr>
+<tr><td><a href="https://github.com/ivanbrillo/NoProp">ivanbrillo/NoProp</a></td><td>Smaller MNIST network</td><td>98.15% after 5 epochs, single run.</td></tr>
+<tr><td><a href="https://github.com/anindex/noprop">anindex/noprop</a></td><td>DT/CT/FM package</td><td>No numbers; non-standard schedule and inference.</td></tr>
+<tr><td><a href="https://github.com/Sid3503/NoProp">Sid3503/NoProp</a></td><td>Notebook; README calls itself “Official implementation” but is not by the authors</td><td>No numbers.</td></tr>
+<tr><td><a href="https://github.com/dimarkov/nullaprop">dimarkov/nullaprop</a></td><td>JAX CT port</td><td>Results table commented out; its memory numbers equal the paper's Table 3.</td></tr>
+<tr><td>Ye &amp; Tang, SID, <a href="https://arxiv.org/abs/2510.03273">arXiv 2510.03273</a></td><td>NoProp as a baseline in a different (VGG-style) architecture, 3 seeds</td><td>CIFAR-10 84.18 vs backprop 84.32; CIFAR-100 35.69 vs 51.81; Tiny ImageNet 2.80 vs 34.51.</td></tr>
+<tr><td>Kapš, Bertalanič, Fortuna, <a href="https://arxiv.org/abs/2610.41805">arXiv 2610.41805</a></td><td>NoProp adapted to time-series classification</td><td>Abstract only read.</td></tr>
+</tbody></table></div>
+<p>To our knowledge, no multi-seed replication of NoProp-DT in the paper's own architecture and protocol with a matched backprop baseline existed before this one.</p>
+
+<h2 id="lim">Limitations</h2>
+<ul>
+<li><strong>Reduced budget.</strong> MNIST is at 20 of 100 epochs; both methods are still improving. Early comparisons can lean either way: backprop without augmentation may peak early, while NoProp-DT's train accuracy is still rising.</li>
+<li><strong>Statistical resolution.</strong> With 3 seeds, the 95% interval on the paired difference is about ±0.27 points, wider than the MNIST differences the paper reports (≤ 0.1).</li>
+<li><strong>Datasets.</strong> CIFAR-10 and CIFAR-100, where the paper's claims are most informative (larger train-accuracy gap, 0.67-point test gap on CIFAR-10), have not been trained. The CIFAR-10 failure was a dataset-download timeout, not a training failure.</li>
+<li><strong>Unstated details.</strong> The noise schedule, the baseline's output-layer init and α init, and the epoch-selection rule are our choices. A different choice could change the results; the planned sensitivity runs have not been done.</li>
+<li><strong>Hardware.</strong> CPU float32 across heterogeneous runner CPUs, not the authors' GPU setup. No timing or memory claim is tested.</li>
+<li><strong>Single implementation.</strong> There is no reference code to compare against. Unit tests check parameter counts, the per-block loss against a manual recomputation, gradient isolation between blocks, inference determinism and bit-exact resume, but they cannot rule out a misreading of the paper shared by the spec and the code.</li>
+</ul>
+
+<h2 id="rerun">How to rerun</h2>
+<pre><code>git clone https://github.com/Frostbyrne/noprop-replication && cd noprop-replication
+pip install -r requirements-ci.txt pytest
+PYTHONPATH=src python -m pytest tests          # synthetic data only, ~1 min on 2 cores
+
+# one run (downloads MNIST to ./data)
+PYTHONPATH=src python -m noprop.train --dataset mnist --method noprop   --seed 0 --epochs 100 --out out/np0
+PYTHONPATH=src python -m noprop.train --dataset mnist --method backprop --out_init embed --seed 0 --epochs 100 --out out/bp0
+
+# tables and figures from results/
+python scripts/summarize.py                     # -> results/SUMMARY.md
+pip install matplotlib numpy && python analysis/make_figures.py   # -> docs/fig/*.png, analysis/key_numbers.json</code></pre>
+<p>On GitHub Actions, <code>python scripts/driver.py --max-priority 1 --epochs 100</code> chains resumable shards of the runs in <code>.github/plans/runs.json</code> (at most 2 concurrent) and extends the committed MNIST runs to the paper's 100 epochs from their checkpoints.</p>
+
+<h2 id="cite">Credit and citation</h2>
+<p>The method, experiments and all paper numbers quoted here are by Qinyu Li, Yee Whye Teh and Razvan Pascanu. Please cite the original paper:</p>
+<pre><code>@inproceedings{li2025noprop,
+  title     = {NoProp: Training Neural Networks without Full Back-propagation or Full Forward-propagation},
+  author    = {Li, Qinyu and Teh, Yee Whye and Pascanu, Razvan},
+  booktitle = {Conference on Lifelong Learning Agents (CoLLAs)},
+  year      = {2025},
+  eprint    = {2503.24322},
+  archivePrefix = {arXiv}
+}</code></pre>
+<p>This replication: <a href="https://github.com/Frostbyrne/noprop-replication">github.com/Frostbyrne/noprop-replication</a> (MIT licence; see <code>CITATION.cff</code>). Corrections are welcome as issues.</p>
+</main>
+</body>
+</html>

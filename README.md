@@ -1,15 +1,30 @@
-# Replication: NoProp (discrete-time) on MNIST — work in progress
+# Replication: NoProp (Li, Teh, Pascanu, 2025)
 
-This is an independent re-implementation and multi-seed replication of Li, Teh and Pascanu, *NoProp: Training Neural Networks without (Full) Back-propagation or (Full) Forward-propagation* (CoLLAs 2025; [arXiv:2503.24322](https://arxiv.org/abs/2503.24322) v1/v2). No official code exists. Everything here is written from the paper, following [`SPEC.md`](SPEC.md). Every ambiguity and departure is listed in [`DEVIATIONS.md`](DEVIATIONS.md).
+Independent re-implementation and multi-seed replication of *NoProp: Training Neural Networks without (Full) Back-propagation or (Full) Forward-propagation* by Qinyu Li, Yee Whye Teh and Razvan Pascanu (CoLLAs 2025; [arXiv:2503.24322](https://arxiv.org/abs/2503.24322) v1/v2). No official code exists; everything here is written from the paper, following [`SPEC.md`](SPEC.md), with every ambiguity and departure listed in [`DEVIATIONS.md`](DEVIATIONS.md).
 
-All training runs on CPU-only GitHub Actions runners. The work is split into resumable shards of ≤ 21 minutes each, with checkpoint and resume bit-exact on the same machine. At most 2 jobs run at a time.
+**Report:** https://frostbyrne.github.io/noprop-replication/
 
-**Status (2026-12-07): reduced budget.**
-- MNIST: 3 seeds × {NoProp-DT, backprop} with one-hot labels, trained to **20 of the paper's 100 epochs**. The LR is constant, so a 20-epoch run is an exact prefix of the 100-epoch run and can be extended from its checkpoint.
-- CIFAR-10: not run. The two seed-0 shards started after MNIST finished both hit the 25-minute step timeout while torchvision was still downloading CIFAR-10 from its source on the runner (≈91% after 25 min). No CIFAR training happened. Next step: a separate, cached dataset-fetch job or a faster mirror.
-- Not run (budget): CIFAR-100, the embedding/T/schedule ablations, NoProp-CT/FM, the adjoint baseline and Tiny ImageNet.
+**Status (2026-12-07): interim, reduced budget.** Only MNIST has been trained (3 seeds × {NoProp-DT, backprop}, one-hot, **20 of the paper's 100 epochs**). No CIFAR epoch was trained. "Not tested" means not run; it is not evidence against a claim.
 
-## Results so far (MNIST, one-hot, epoch 20 of 100)
+## Verdicts
+
+Test accuracy = mean of 5 stochastic inference runs per seed; ± = SD across 3 seeds.
+
+| Claim (paper) | Verdict | Evidence |
+|---|---|---|
+| Table 5: one discrete-time block has 0.92M / 1.22M / 1.25M parameters (MNIST / CIFAR-10 / CIFAR-100). | **Reproduced** | Our Fig. 5 block: 919,946 / 1,215,434 / 1,250,084 (1,229,604 with dim=20). Requires unpadded convs; Table 5 counts one block. Unit-tested. |
+| Table 1, MNIST: NoProp-DT matches backprop (99.47 ± 0.05 vs 99.46 ± 0.06, 100 epochs). | **Partially** (consistent at 20/100 epochs) | Epoch 20: 99.27 ± 0.05 vs 99.33 ± 0.07; paired diff −0.06, 95% CI [−0.33, +0.21], n = 3. Both still rising, ~0.15–0.2 below the paper. |
+| Table 1: NoProp-DT has lower train accuracy than backprop (MNIST 99.92 vs 100; CIFAR-10 95.0 vs 99.98; CIFAR-100 85.0 vs 98.6). | **Partially** (MNIST direction only) | MNIST epoch 20: 99.56 vs 99.78. CIFAR not tested. |
+| Eq. 17–19 backprop baseline reaches 99.46% on MNIST. | **Partially** (needs an unstated init) | Default PyTorch init of p̂_out: 3/3 seeds stall at 70.7 / 79.2 / 69.6%. With p̂_out = W_embed: 99.27–99.40% at epoch 20. See below. |
+| Table 1, CIFAR-10 (79.25 vs 79.92) | **Not tested** | Dataset-download timeout on the runner; zero epochs trained. |
+| Table 1, CIFAR-100 (45.93 vs 45.85) | **Not tested** | Not run (budget). |
+| dim=20 / prototype embeddings; Fig. 7 ablation | **Not tested** | Not run (budget). |
+| Table 3: lower GPU memory | **Not tested** | CPU-only runners. |
+| NoProp-CT / FM, adjoint (Table 1, Fig. 4); Tiny ImageNet (Table 2) | **Not tested** | Not implemented (budget). |
+
+![MNIST accuracy curves](docs/fig/mnist_accuracy.png)
+
+## Results (MNIST, one-hot, epoch 20 of 100)
 
 The test number is the mean of 5 stochastic inference runs per seed. We report the seed-level mean ± SD (n = 3). The full table is in [`results/SUMMARY.md`](results/SUMMARY.md); per-epoch metrics are in `results/mnist/<method>/seed<k>/metrics.csv`.
 
@@ -19,15 +34,6 @@ The test number is the mean of 5 stochastic inference runs per seed. We report t
 | Backprop (same blocks, end to end) | 98.83 ± 0.19 | 99.18 ± 0.06 | 99.33 ± 0.07 | **99.33 ± 0.07** | 99.78 | 99.46 ± 0.06 | 100.0 |
 
 The NoProp − backprop difference, paired by seed index at epoch 20, is −0.06 points (per-seed −0.19, −0.00, +0.01; 95% t-interval [−0.33, +0.21]).
-
-## Verdicts
-
-| Claim | Verdict | Evidence |
-|---|---|---|
-| NoProp-DT trains this architecture to backprop-level MNIST accuracy (Table 1: 99.47 vs 99.46). | **Consistent at reduced budget (20 of 100 epochs)**; not yet reproduced | At epoch 20, NoProp-DT reaches 99.27 ± 0.05 and backprop 99.33 ± 0.07, a gap of about 0.06 points. Both are still about 0.15–0.2 below the paper's 100-epoch numbers and both are still rising. With 3 seeds, a difference of ≤ 0.1 point cannot be resolved. |
-| NoProp-DT fits the training set less than backprop (paper: 99.92 vs 100.0 on MNIST; much larger gap on CIFAR). | **Same direction on MNIST at reduced budget** | Train accuracy at epoch 20 is 99.56 for NoProp-DT vs 99.78 for backprop. |
-| CIFAR-10 / CIFAR-100 parity (79.25 vs 79.92; 45.93 vs 45.85). | **Not run (budget + dataset-download timeout)** | No CIFAR epoch was trained (see Status). This is not evidence for or against the claim. |
-| Embedding variants (dim=20, prototype), NoProp-CT/FM, adjoint, Tiny ImageNet, memory (Table 3). | **Not run (budget / CPU-only)** | – |
 
 ## Finding: the literal backprop baseline fails with PyTorch's default initialisation
 
@@ -64,6 +70,7 @@ PYTHONPATH=src python -m pytest tests                      # ~1 min on 2 cores, 
 PYTHONPATH=src python -m noprop.train --dataset mnist --method noprop --seed 0 --epochs 100 --out out/np0
 PYTHONPATH=src python -m noprop.train --dataset mnist --method backprop --out_init embed --seed 0 --epochs 100 --out out/bp0
 python scripts/summarize.py
+pip install matplotlib numpy && python analysis/make_figures.py   # docs/fig/*.png, analysis/key_numbers.json
 ```
 
 To extend the committed runs to the paper's 100 epochs, run `python scripts/driver.py --max-priority 1 --epochs 100`. Checkpoint artifacts are kept for 10 days.
@@ -71,3 +78,11 @@ To extend the committed runs to the paper's 100 epochs, run `python scripts/driv
 ## Credit
 
 Method and experiments: Qinyu Li, Yee Whye Teh, Razvan Pascanu. This repository is an independent re-implementation; please cite the original paper.
+
+To cite this replication, see [`CITATION.cff`](CITATION.cff). Licence: MIT ([`LICENSE`](LICENSE)).
+
+## Not run and why
+
+- CIFAR-10: both seed-0 first shards hit the 25-minute step timeout while torchvision was still downloading the dataset on the runner (≈91% after 25 min). Next step: a separate cached dataset-fetch job or a faster mirror.
+- Not run (budget): CIFAR-100, the embedding / T / schedule-clip / α-init ablations, NoProp-CT/FM, the adjoint baseline and Tiny ImageNet. GPU memory (Table 3) cannot be measured on CPU runners.
+- The planned P1 Stage A was 25 epochs; the runs stopped at 20. No release is tagged until the planned P1 runs are complete.

@@ -1,0 +1,298 @@
+{
+ "generated_by": "analysis/make_figures.py",
+ "source": "results/<dataset>/<method>/seed<k>/metrics.csv",
+ "accuracy_unit": "percent",
+ "test_definition": "mean of 5 stochastic inference runs (eval seeds 1000+r) per seed; seed-level mean and SD (ddof=1) over seeds",
+ "paper_table1_onehot": {
+  "mnist": {
+   "epochs": 100,
+   "noprop": {
+    "test": 99.47,
+    "test_se": 0.05,
+    "train": 99.92
+   },
+   "backprop": {
+    "test": 99.46,
+    "test_se": 0.06,
+    "train": 100.0
+   }
+  },
+  "cifar10": {
+   "epochs": 150,
+   "noprop": {
+    "test": 79.25,
+    "train": 95.0
+   },
+   "backprop": {
+    "test": 79.92,
+    "train": 99.98
+   }
+  },
+  "cifar100": {
+   "epochs": 150,
+   "noprop": {
+    "test": 45.93,
+    "train": 85.0
+   },
+   "backprop": {
+    "test": 45.85,
+    "train": 98.6
+   }
+  }
+ },
+ "datasets": {
+  "mnist": {
+   "paper_epochs": 100,
+   "methods": {
+    "noprop": {
+     "n_seeds": 3,
+     "epochs_done": {
+      "0": 20,
+      "1": 20,
+      "2": 20
+     },
+     "runner_hours": {
+      "0": 2.21,
+      "1": 2.056,
+      "2": 2.3
+     },
+     "by_epoch": {
+      "5": {
+       "test_per_seed": [
+        98.882,
+        98.874,
+        98.8
+       ],
+       "test_mean": 98.852,
+       "test_sd": 0.045,
+       "test_se_paper_style_15": 0.016,
+       "train_per_seed": [
+        98.988,
+        99.077,
+        98.837
+       ],
+       "train_mean": 98.967,
+       "train_sd": 0.121
+      },
+      "10": {
+       "test_per_seed": [
+        99.064,
+        99.102,
+        99.076
+       ],
+       "test_mean": 99.081,
+       "test_sd": 0.019,
+       "test_se_paper_style_15": 0.016,
+       "train_per_seed": [
+        99.38,
+        99.372,
+        99.202
+       ],
+       "train_mean": 99.318,
+       "train_sd": 0.101
+      },
+      "15": {
+       "test_per_seed": [
+        99.19,
+        99.204,
+        99.254
+       ],
+       "test_mean": 99.216,
+       "test_sd": 0.034,
+       "test_se_paper_style_15": 0.018,
+       "train_per_seed": [
+        99.498,
+        99.418,
+        99.488
+       ],
+       "train_mean": 99.468,
+       "train_sd": 0.044
+      },
+      "20": {
+       "test_per_seed": [
+        99.216,
+        99.308,
+        99.282
+       ],
+       "test_mean": 99.269,
+       "test_sd": 0.047,
+       "test_se_paper_style_15": 0.019,
+       "train_per_seed": [
+        99.567,
+        99.608,
+        99.513
+       ],
+       "train_mean": 99.563,
+       "train_sd": 0.048
+      }
+     }
+    },
+    "backprop": {
+     "n_seeds": 3,
+     "epochs_done": {
+      "0": 20,
+      "1": 20,
+      "2": 20
+     },
+     "runner_hours": {
+      "0": 2.094,
+      "1": 1.992,
+      "2": 1.977
+     },
+     "by_epoch": {
+      "5": {
+       "test_per_seed": [
+        98.994,
+        98.87,
+        98.622
+       ],
+       "test_mean": 98.829,
+       "test_sd": 0.189,
+       "test_se_paper_style_15": 0.041,
+       "train_per_seed": [
+        99.117,
+        98.992,
+        98.835
+       ],
+       "train_mean": 98.981,
+       "train_sd": 0.141
+      },
+      "10": {
+       "test_per_seed": [
+        99.246,
+        99.162,
+        99.138
+       ],
+       "test_mean": 99.182,
+       "test_sd": 0.057,
+       "test_se_paper_style_15": 0.013,
+       "train_per_seed": [
+        99.572,
+        99.453,
+        99.345
+       ],
+       "train_mean": 99.457,
+       "train_sd": 0.113
+      },
+      "15": {
+       "test_per_seed": [
+        99.312,
+        99.412,
+        99.28
+       ],
+       "test_mean": 99.335,
+       "test_sd": 0.069,
+       "test_se_paper_style_15": 0.015,
+       "train_per_seed": [
+        99.753,
+        99.778,
+        99.705
+       ],
+       "train_mean": 99.746,
+       "train_sd": 0.037
+      },
+      "20": {
+       "test_per_seed": [
+        99.402,
+        99.312,
+        99.27
+       ],
+       "test_mean": 99.328,
+       "test_sd": 0.067,
+       "test_se_paper_style_15": 0.015,
+       "train_per_seed": [
+        99.795,
+        99.758,
+        99.785
+       ],
+       "train_mean": 99.779,
+       "train_sd": 0.019
+      }
+     }
+    }
+   },
+   "matched_full_eval_epochs": [
+    5,
+    10,
+    15,
+    20
+   ],
+   "paired_noprop_minus_backprop": {
+    "5": {
+     "per_seed": [
+      -0.112,
+      0.004,
+      0.178
+     ],
+     "mean": 0.023,
+     "ci95_t": [
+      -0.339,
+      0.386
+     ],
+     "n": 3
+    },
+    "10": {
+     "per_seed": [
+      -0.182,
+      -0.06,
+      -0.062
+     ],
+     "mean": -0.101,
+     "ci95_t": [
+      -0.275,
+      0.072
+     ],
+     "n": 3
+    },
+    "15": {
+     "per_seed": [
+      -0.122,
+      -0.208,
+      -0.026
+     ],
+     "mean": -0.119,
+     "ci95_t": [
+      -0.345,
+      0.108
+     ],
+     "n": 3
+    },
+    "20": {
+     "per_seed": [
+      -0.186,
+      -0.004,
+      0.012
+     ],
+     "mean": -0.059,
+     "ci95_t": [
+      -0.333,
+      0.214
+     ],
+     "n": 3
+    }
+   },
+   "backprop_defaultinit_excluded": {
+    "0": {
+     "epochs_done": 6,
+     "last_test_1run": 70.71
+    },
+    "1": {
+     "epochs_done": 4,
+     "last_test_1run": 79.18
+    },
+    "2": {
+     "epochs_done": 3,
+     "last_test_1run": 69.63
+    }
+   }
+  },
+  "cifar10": {
+   "status": "not run",
+   "epochs_trained": 0
+  },
+  "cifar100": {
+   "status": "not run",
+   "epochs_trained": 0
+  }
+ }
+}
