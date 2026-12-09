@@ -1,5 +1,7 @@
 # Replication: NoProp (Li, Teh, Pascanu, 2025)
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25011734.svg)](https://doi.org/10.5281/zenodo.25011734)
+
 Independent re-implementation and multi-seed replication of *NoProp: Training Neural Networks without (Full) Back-propagation or (Full) Forward-propagation* by Qinyu Li, Yee Whye Teh and Razvan Pascanu (CoLLAs 2025; [arXiv:2503.24322](https://arxiv.org/abs/2503.24322) v1/v2). No official code exists; everything here is written from the paper, following [`SPEC.md`](SPEC.md), with every ambiguity and departure listed in [`DEVIATIONS.md`](DEVIATIONS.md).
 
 **Report:** https://frostbyrne.github.io/noprop-replication/
